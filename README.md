@@ -6,7 +6,9 @@ Your team knows which button to press. A new user has only the guide.
 
 **S.UAT** is an agent skill for release acceptance. A fresh tester uses the packaged product with simulated services or devices. The original finder checks each fix on a separate copy. You get a record of what worked, what failed and where testing stopped.
 
-**Install from GitHub** · Private access required until public launch · Requires Node.js, npx and a compatible agent.
+**When it’s time to ship, call in the S.UAT team.**
+
+**Install from GitHub** · Requires Node.js, npx and a compatible agent.
 
 ```sh
 npx skills add JediRhymeTrix/synthetic-uat --skill suat
