@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 364" role="img" aria-labelledby="title desc">
+<title id="title">Canceling a retry in PresSense</title><desc id="desc">Thirty accepted readings fell to zero. Both retests kept thirty. Illustrated from historical reports.</desc>
+<rect width="960" height="364" rx="26" fill="#10263b"/>
+<g font-family="Arial,sans-serif" fill="white">
+<text x="44" y="50" font-weight="bold" font-size="23">S.UAT  /  PresSense</text><text x="915" y="50" text-anchor="end" font-size="18">Historical illustration</text>
+<path d="M44 78H916M472 108V311" stroke="#456279" stroke-width="2"/>
+<g fill="#ffbb72"><text x="44" y="132" font-size="24">First capture</text><text x="44" y="218" font-weight="bold" font-size="72">30 → 0</text></g>
+<g fill="#83f5c6"><text x="516" y="132" font-size="24">After the fix</text><text x="516" y="218" font-weight="bold" font-size="72">30 → 30</text></g>
+<g font-size="23"><text x="44" y="270">Cancel erased the previous</text><text x="44" y="302">seated readings.</text><text x="516" y="270">Cancel kept them during both</text><text x="516" y="302">countdown and recording.</text></g>
+</g></svg>

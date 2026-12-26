@@ -1,0 +1,43 @@
+id,kind,found,owner,symptom,closed,observation
+01,app,01,A,Retry cancellation erases accepted capture,02,30 samples retained twice
+02,app,01,A,Saved display appears missing on restart,02,Selection retained
+03,app,01,A,Validated bridge prompt repeats,02,Prompt aligned with evidence
+04,app,01,A,Delay silently clamps and save feedback persists,02,Limits and edit state visible
+05,docs,01,A,Existing bridge guide requests disconnection,02,Installed and blank paths distinguished
+06,app,01,A,Pause and Stop ownership ambiguous,04,Partial at 02 then Devices says setup releases port
+07,app,01,A,Lost signal looks like startup,04,Reproduced at 02 then recovered without extra input
+08,docs,02,A,Effect label differs from guide,04,Preview effect matches
+09,app,03,B,Single picker cannot express two displays,08,Multi-selection available
+10,fixture,03,B,Virtual file chooser cannot load group,08,Virtual picker opened dual group and both savers ran
+11,app,03,B,Departure conflicts with seated instruction,08,Phase-specific prompts
+12,app,03,B,Interrupted capture lacks focus guidance,08,Reconnect guidance with accepted Sit retained
+13,app,03,B,Timing terms disagree across settings and tuning,08,Main controls agree. Live chart tracked separately
+14,docs,05,C,Hardware and simulated setup instructions overlap,07,Partial at 06 then physical-only steps marked
+15,docs,05,C,Unclear profile location,06,Separate profile instructions
+16,docs,05,C,Virtual posture sequence unclear,07,Partial at 06 then timed movement directions explicit
+17,docs,05,C,Missing local reference targets,06,27 local links resolved
+18,app,08,B,Stale display coverage after losing an output,10,Missing screen identified on refocus
+19,app,08,B,Scrolled retry hides next instructions,10,Retry starts in view at narrow width
+20,app,08,B,Save toast follows navigation,,Exact radar save path outside authorizations
+21,app,10,B,Rejected display warning survives corrected plan,11,Valid correction clears warning
+22,app,10,B,Missing display instructions contain broken glyph,11,Guidance readable
+23,app,10,B,Narrow chart clips axis,11,Axis retained
+24,app,10,B,Verification verdict out of view,11,Failure and success visible
+25,app,11,B,Resolved shortcut conflict still displayed,12,Warning cleared without another save
+26,fixture,09,D,Simulated setup gives physical board coaching,13,Virtual setup guidance
+27,app,09,D,Camera selection leaves discovery prompt,14,Partial at 13 then footer cleared
+28,app,09,D,Fit remains available across incompatible sessions,13,Four current captures required
+29,app,09,D,Waiting message persists on fresh resume,13,Fresh status visible
+30,docs,09,D,Learned example omits settled Sit,13,Timed final Sit worked
+31,app,13,D,Unclear which samples predate reconnect,14,Previous session labels clear after recapture
+32,app,13,D,Cancel draft hides discard consequence,14,Warning before discard
+33,app,14,D,Discard warning wraps beside controls,15,Full warning at 1062x791 and 569x791
+34,app,16,E,Successful holdout looks disconnected,17,Stopped preview and verdict distinguished
+35,fixture,16,E,Manual queue hard to construct and time,17,Nine steps and replacement guard checked
+36,app,16,E,Display and fit feedback below viewport,17,Immediate local feedback
+37,docs,16,E,Guide says close an already closed setup,17,Automatic closure documented
+38,app,17,E,Wake route refusal gives unclear next step,18,Positive and negative virtual route checked
+39,app,19,F,Hidden telemetry implies owner or display loss,20,Background masking verified
+40,docs,19,F,Scored Away time confused with elapsed time,20,Scoring explanation verified
+41,docs,20,F,Manual room tip breaks continuous learned session,21,Uninterrupted timed sequence explained
+42,docs,20,F,Timing labels differ from visible cues,21,All four labels matched

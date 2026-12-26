@@ -1,0 +1,17 @@
+Inventory 8e904d03a70bb42e2e3c09ade63f6ecd17d5d2750f28ddf98ca4f54cd4726175
+Room picker | Practice only | Enter help for commands
+Cedar seats 4, Maple seats 8
+Review Cedar. Enter confirm or cancel.
+Selected Cedar.
+Review Maple. Enter confirm or cancel.
+Draft cleared.
+Selected Cedar | Draft None
+Review Maple. Enter confirm or cancel.
+Directory offline.
+Directory offline. Enter online to reconnect.
+Selected Cedar | Draft Maple
+Directory online.
+Selected Maple.
+Unknown room. Enter list to see rooms.
+Selected Maple | Draft None
+Developer checks passed. Independent acceptance and live smoke unexecuted.

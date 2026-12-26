@@ -1,0 +1,6 @@
+seeded Inventory SHA-256 908a427cd15d4310cc66cc8c759202340554146c4b039af00c32d3a8a4be548d
+browse -> Enter help for commands.
+confirm Cedar, draft Maple, cancel, status -> Selected None | Draft None
+corrected Inventory SHA-256 8e904d03a70bb42e2e3c09ade63f6ecd17d5d2750f28ddf98ca4f54cd4726175
+list -> Cedar seats 4, Maple seats 8
+confirm Cedar, draft Maple, cancel, status -> Selected Cedar | Draft None

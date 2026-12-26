@@ -1,0 +1,127 @@
+name: S.UAT handoff example
+'on':
+  workflow_dispatch:
+    inputs:
+      round:
+        description: Coordinator round within this review cycle
+        required: true
+        type: choice
+        options: ['1', '2', '3']
+permissions:
+  contents: read
+jobs:
+  freeze:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      inventory: ${{ steps.hash.outputs.inventory }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            example
+            tools
+      - run: python3 tools/freeze.py build/candidate
+      - id: hash
+        working-directory: build/candidate
+        run: |
+          sha256sum --check SHA256SUMS
+          echo "inventory=$(sha256sum SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - id: upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rooms-${{ github.sha }}-${{ github.run_attempt }}
+          path: build/candidate/
+          if-no-files-found: error
+          retention-days: 3
+      - env:
+          ARTIFACT: ${{ steps.upload.outputs.artifact-id }}
+          DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+          INVENTORY: ${{ steps.hash.outputs.inventory }}
+        run: echo "Commit $GITHUB_SHA artifact $ARTIFACT archive $DIGEST inventory $INVENTORY" >> "$GITHUB_STEP_SUMMARY"
+  blind:
+    name: Fresh tester with user guide only
+    needs: freeze
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      verdict: ${{ steps.check.outputs.verdict }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.freeze.outputs.artifact }}
+          merge-multiple: true
+          path: blind
+      - id: check
+        working-directory: blind
+        env:
+          EXPECTED: ${{ needs.freeze.outputs.inventory }}
+        run: |
+          echo "$EXPECTED  SHA256SUMS" | sha256sum --check -
+          sha256sum --check SHA256SUMS
+          test "$(ls -A | sort | paste -sd ,)" = "SHA256SUMS,START-HERE.md,rooms.pyz"
+          echo "verdict=blocked" >> "$GITHUB_OUTPUT"
+          echo "blind handoff verified. No independent runner connected." >> "$GITHUB_STEP_SUMMARY"
+  regression:
+    name: Original finder with private reproduction outside CI
+    needs: freeze
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      verdict: ${{ steps.check.outputs.verdict }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ needs.freeze.outputs.artifact }}
+          merge-multiple: true
+          path: regression
+      - id: check
+        working-directory: regression
+        env:
+          EXPECTED: ${{ needs.freeze.outputs.inventory }}
+        run: |
+          echo "$EXPECTED  SHA256SUMS" | sha256sum --check -
+          sha256sum --check SHA256SUMS
+          test "$(ls -A | sort | paste -sd ,)" = "SHA256SUMS,START-HERE.md,rooms.pyz"
+          echo "verdict=blocked" >> "$GITHUB_OUTPUT"
+          echo "regression handoff verified. No independent runner connected." >> "$GITHUB_STEP_SUMMARY"
+  reconcile:
+    if: always()
+    needs: [freeze, blind, regression]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      decision: ${{ steps.review.outputs.decision }}
+    steps:
+      - id: review
+        env:
+          BUILD: ${{ needs.freeze.result }}
+          FIRST: ${{ needs.blind.result }}
+          RETEST: ${{ needs.regression.result }}
+          BLIND: ${{ needs.blind.outputs.verdict }}
+          REGRESSION: ${{ needs.regression.outputs.verdict }}
+          ROUND: ${{ inputs.round }}
+        run: |
+          case "$BUILD $FIRST $RETEST $BLIND $REGRESSION" in
+            *failure*|*fail*) result=failed ;;
+            *cancelled*|*skipped*) result=skipped ;;
+            "success success success pass pass") result=awaiting-audit ;;
+            *) result=blocked ;;
+          esac
+          echo "decision=$result" >> "$GITHUB_OUTPUT"
+          echo "Round $ROUND of 3 — $result. No automatic retries or live approval." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$result" = failed ]; then exit 1; fi
+  live:
+    needs: reconcile
+    if: needs.reconcile.outputs.decision == 'approved-after-independent-audit'
+    environment: protected-live-smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - run: |
+          echo "Blocked — no approved production runner configured."
+          exit 1

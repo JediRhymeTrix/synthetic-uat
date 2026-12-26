@@ -1,0 +1,23 @@
+round,candidate,lane,finder,observation
+01,R1,fresh,A,Cancel erased a completed Sit capture
+02,R2,regression,A,Seven prior findings reviewed
+03,R2,fresh,B,Two-screen setup and verification cues blocked progress
+04,R2-closure,regression,A,Three targeted checks passed
+05,R3,blocked,C,Launch denied before either window opened. Four guide issues recorded
+06,R3-docs,docs,C,Two closed and two partial. Checked 27 local links in 13 guides
+07,R3-docs2,docs,C,Remaining hardware and movement wording verified
+08,R3-docs2,regression,B,Both virtual savers ran and dismissed. Retry and feedback gaps
+09,R3-docs2,fresh,D,Limited UI coverage. Three actions denied
+10,R3-closure,regression,B,Recovery and narrow retry passed. Four residual issues
+11,R3-closure2,regression,B,Four residuals passed. New stale shortcut warning
+12,R3-closure3,regression,B,Conflict cleared when one binding removed
+13,R4,regression,D,Six checks passed. Camera footer remained. Away draft rejected
+14,R4-closure,regression,D,Four scoped checks passed. New warning layout issue
+15,R4-closure2,regression,D,Discard warning visible at both tested sizes
+16,R4-closure2,fresh,E,Learned holdout passed. Feedback hard to find
+17,R5,regression,E,Schedule and summary passed. Wake-route support unclear
+18,R5-closure,regression,E,Matching route accepted and missing confirmation refused
+19,R5-closure,fresh,F,Two displays slept and woke virtually. Background status misleading
+20,R5-closure2,regression,F,Overview and Away scoring passed. Two guide issues
+21,R5-closure2-docs,docs,F,Both guide issues closed. Only tuning guide changed
+22,R5C2-native,live,G,Scoped production smoke with two follow-up observations

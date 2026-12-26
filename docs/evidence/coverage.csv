@@ -1,0 +1,16 @@
+round,scope,status,reason
+05,Application launch,blocked,Unsigned execution not approved
+08,Exact radar save notification,not exercised,No calibration applied
+08,Startup registration,blocked,Outside permitted actions
+09,Simulated firmware write,blocked,Execution denied
+09,Camera test,blocked,Execution denied
+09,Learned model save,blocked,Execution denied
+13,Default threshold Away,fail,Draft stayed Present and Apply correctly remained locked
+14,Adjusted threshold verification,pass,Independent verification passed at Hold zero only
+18,Apply,not exercised,Route review stopped before Apply
+19,Apply,not exercised,Drafts left unapplied
+22,Physical display effects,not exercised,No panel transition attempted
+22,Camera and tray and global shortcuts,not exercised,Outside live scope
+22,Firmware writes,not exercised,Read-only validation only
+22,Input switching,not exercised,Invalid readback blocked switching
+22,Hardware reliability lift,not measured,No paired measurements
