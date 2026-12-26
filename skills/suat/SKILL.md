@@ -1,5 +1,6 @@
 ---
 name: suat
+license: MIT
 description: >-
   Run Synthetic UAT (S.UAT) for a release candidate, onboarding change or
   user-facing workflow. Use for blind docs-only acceptance, original-finder

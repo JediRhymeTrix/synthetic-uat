@@ -4,6 +4,18 @@
 
 Use an agent that can load [Agent Skills](https://agentskills.io/specification). Check the target directory in its documentation. Choose project scope first. A user-level install affects other projects and should be deliberate. Keep the machine name `suat`. Install only one copy.
 
+## Install from GitHub
+
+Use a new project directory and the [GitHub install command](../README.md). While the repository is private, Git must already have read access. Never put a token in an install command. For a noninteractive, project-local Codex copy with the tested CLI version, run the following in the project root.
+
+```sh
+npx skills@1.12.2 add JediRhymeTrix/synthetic-uat --skill suat --agent codex --copy --yes
+```
+
+Check the installed skill and both references against the intended revision before enabling the agent. Listing, installation and activation are separate checks.
+
+## Inspect locally
+
 From the repository root, inspect the local package without installing it.
 
 ```sh
