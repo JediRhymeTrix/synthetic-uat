@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+<title id="title">Where did the time go?</title>
+<desc id="desc">PresSense synthetic sessions. Fitted draft to verified pass took thirteen minutes sixteen seconds, then two minutes thirty-two seconds. In a separate comparison, schedule preparation took two minutes forty-seven seconds, then eleven seconds. Execution stayed close to four minutes.</desc>
+<rect width="960" height="480" rx="24" fill="#10263b"/>
+<g font-family="Arial, sans-serif" fill="#ffffff">
+<text x="42" y="51" font-size="24" font-weight="700">PresSense  /  Two synthetic comparisons</text>
+<g font-size="20"><circle cx="693" cy="43" r="7" fill="#ffbb72"/><text x="709" y="50">Before</text><circle cx="813" cy="43" r="7" fill="#83f5c6"/><text x="829" y="50">After</text></g>
+<path d="M42 78H918M42 234H918M42 389H918" stroke="#41617a" stroke-width="2"/>
+<g font-size="25" font-weight="bold"><text x="42" y="123">Draft to pass</text><text x="42" y="277">Schedule setup</text></g>
+<g font-size="20" fill="#c9dce9"><text x="42" y="157">Four captures redone</text><text x="42" y="187">then no repeat needed</text><text x="42" y="310">Nine rows by hand</text><text x="42" y="340">then one preset</text></g>
+<g fill="#ffbb72"><rect x="310" y="105" width="497.5" height="36" rx="6"/><rect x="310" y="259" width="104.5" height="36" rx="6"/></g>
+<g fill="#83f5c6"><rect x="310" y="158" width="95" height="36" rx="6"/><rect x="310" y="312" width="6.86" height="36" rx="3"/></g>
+<g font-size="28" font-weight="bold"><text x="823" y="133">13:16</text><text x="420" y="186">2:32</text><text x="430" y="287">2:47</text><text x="333" y="340">0:11</text></g>
+<text x="42" y="430" font-size="21">Observed minutes and seconds  ·  One run per version in each comparison</text>
+<text x="42" y="458" fill="#c9dce9" font-size="18">Elapsed time includes tester actions and waits. Both charts use the same scale.</text>
+</g></svg>

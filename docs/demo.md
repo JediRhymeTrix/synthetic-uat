@@ -34,7 +34,7 @@ The first issue belongs to the guide. The second belongs to the app. These mista
 
 | Time | Show |
 | --- | --- |
-| 0–10s | The lost-capture illustration and the user goal |
+| 0–10s | The ten-minute recovery and the missing seated step |
 | 10–20s | Freeze the CLI, point out the inventory hash and separate profiles |
 | 20–35s | List rooms, confirm Cedar, draft Maple, cancel and inspect status |
 | 35–45s | Draft Maple again, disconnect, confirm, reconnect and retry |

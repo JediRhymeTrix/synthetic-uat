@@ -1,0 +1,67 @@
+round,phase,record,event,elapsed_ms,clock
+09,verification,71,draft matches Sit,0,archive
+09,verification,76,verification failed,188000,archive
+09,verification,83,verification passed,796000,archive
+13,verification,37,draft matches Sit,0,archive
+13,verification,48,verification passed,152000,archive
+16,schedule,71,focus hold at start,0,journey
+16,schedule,72,enter duration,3345,journey
+16,schedule,73,enter duration,6486,journey
+16,schedule,74,enter duration,9569,journey
+16,schedule,75,enter duration,12473,journey
+16,schedule,76,queue room,15483,journey
+16,schedule,77,second digit end,18919,journey
+16,schedule,78,enter duration,22624,journey
+16,schedule,79,enter duration,25471,journey
+16,schedule,80,room menu,28937,journey
+16,schedule,81,select scene,32060,journey
+16,schedule,82,queue room,35061,journey
+16,schedule,83,room menu,38069,journey
+16,schedule,84,select scene,41023,journey
+16,schedule,85,queue room,43999,journey
+16,schedule,86,room menu,47025,journey
+16,schedule,87,select scene,49993,journey
+16,schedule,88,queue room,52778,journey
+16,schedule,89,hold first digit,56189,journey
+16,schedule,90,enter duration,59122,journey
+16,schedule,91,enter duration,61877,journey
+16,schedule,92,room menu,64970,journey
+16,schedule,93,select scene,68270,journey
+16,schedule,94,queue room,71403,journey
+16,schedule,95,edit hold,75714,journey
+16,schedule,96,enter duration,80062,journey
+16,schedule,97,enter duration,83070,journey
+16,schedule,98,enter duration,86391,journey
+16,schedule,99,room menu,89947,journey
+16,schedule,100,select scene,92943,journey
+16,schedule,101,queue room,95834,journey
+16,schedule,102,edit hold,98857,journey
+16,schedule,103,enter duration,102218,journey
+16,schedule,104,enter duration,105064,journey
+16,schedule,105,enter duration,108100,journey
+16,schedule,106,enter duration,111272,journey
+16,schedule,107,room menu,114553,journey
+16,schedule,108,select scene,117711,journey
+16,schedule,109,queue room,121921,journey
+16,schedule,110,edit hold,125193,journey
+16,schedule,111,enter duration,128369,journey
+16,schedule,112,enter duration,131351,journey
+16,schedule,113,enter duration,134909,journey
+16,schedule,114,room menu,138187,journey
+16,schedule,115,select scene,141597,journey
+16,schedule,116,queue room,144554,journey
+16,schedule,117,edit hold,147802,journey
+16,schedule,118,enter duration,150726,journey
+16,schedule,119,enter duration,153847,journey
+16,schedule,120,enter duration,157042,journey
+16,schedule,121,room menu,160447,journey
+16,schedule,122,select scene,163804,journey
+16,schedule,123,queue room,167220,journey
+17,schedule,14,load tuning example with custom queue,0,journey
+17,schedule,15,keep queue,3668,journey
+17,schedule,16,load tuning example again,6830,journey
+17,schedule,17,replace temporary example queue,10982,journey
+16,run,124,run,0,journey
+16,run,148,finish verification,238267,journey
+17,run,36,run,0,journey
+17,run,63,finish verification,239148,journey

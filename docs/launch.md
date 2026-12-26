@@ -2,7 +2,7 @@
 
 ## Who this helps
 
-Start with maintainers who repeatedly guide new users through releases that already pass CI. Lead with the lost 30 readings and the one-minute [room-picker walkthrough](demo.md). A maintainer should be able to inspect the procedure before installing anything.
+Start with maintainers who repeatedly guide new users through releases that already pass CI. Lead with the 13 synthetic desktop builds behind a single prerelease, the missing seated step and the 10:08 recovery and the one-minute [room-picker walkthrough](demo.md). A maintainer should be able to inspect the procedure before installing anything.
 
 ## What established projects show
 
@@ -37,7 +37,7 @@ Adjacent tools answer different questions. The [skills CLI](https://github.com/v
 
 ## Distribution sequence
 
-1. GitHub first. Verify the mobile README, accessibility text and relative links. Use the original [capture comparison](../assets/retry.svg) as the basis for a social card after checking host format requirements. Record the CLI walkthrough with fictional data.
+1. GitHub first. Verify the mobile README, accessibility text and relative links. Use the original [timing comparison](../assets/impact.svg) as the basis for a social card after checking host format requirements. Record the CLI walkthrough with fictional data.
 2. [skills.sh](https://skills.sh/docs/faq) discovers real installations through aggregate CLI telemetry. Check the actual listing before linking it. No manual submission, synthetic install campaigns or badge claims.
 3. Ask a relevant project maintainer for an independent trial. Submit to a community directory only if its rules and supported formats fit. [Claude marketplaces](https://code.claude.com/docs/en/plugins/create-marketplace) can be self-hosted. Official directory review is separate. Defer wrappers until a verified need exists and keep one source.
 4. Share a demonstration in one relevant community after approval. Disclose authorship and answer questions about isolation and costs. Respect self-promotion rules. Avoid simultaneous cross-posts.
@@ -46,7 +46,7 @@ Adjacent tools answer different questions. The [skills CLI](https://github.com/v
 
 **Release** — S.UAT v0.1.0 packages a docs-only acceptance workflow, a room-picker demo and evidence templates. Try a cancellation, disconnect the simulated directory and check what survives. The CI example prepares handoffs. You supply independent testers and live permissions.
 
-**Show HN: S.UAT – Test a release using only its user guide** — I kept walking testers through setup. I wanted to see where someone would get stuck without my explanations. In one radar app, Cancel wiped 30 finished readings. The same tester verified the fix twice. Here’s a small offline CLI you can try without any devices. How do you prevent a fresh tester from inheriting the builder’s assumptions?
+**Show HN: S.UAT – Test a release using only its user guide** — I kept walking testers through setup. I wanted to see where someone would get stuck without my explanations. In a radar app, a missing step sent a tester back through four captures. Recovery took ten minutes. With a revised guide and build, the same tester went from a fitted draft to a pass in about two and a half minutes. Here’s a small offline CLI you can try without any devices. How do you prevent a fresh tester from inheriting the builder’s assumptions?
 
 ## Measure after launch
 
