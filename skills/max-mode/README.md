@@ -8,9 +8,11 @@ From the suite checkout, inspect with `npx skills@1.12.2 add ./skills/max-mode -
 
 ## Try a plan
 
-> Use Max mode to plan a release with one build, a docs check and a packaged smoke test. Show dependencies and the first handoff. Plan only.
+> $max-mode Plan a release with one build, a docs check and a packaged smoke test. Show dependencies and the first handoff. Plan only.
 
 Expect independent work to start together. Package tests wait for a verified artifact. Nothing starts an external job or changes settings.
+
+Explicit invocation is required. If only Max is installed, try `$max-mode Use legacy Ultra for this task. Plan one reversible preparation step while a format is undecided. Plan only.` If the dedicated Ultra skill is installed, use `$ultra-mode` alone instead. Say “Stop Speedup” to opt out.
 
 ## When to skip it
 

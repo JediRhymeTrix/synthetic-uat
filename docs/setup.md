@@ -18,7 +18,15 @@ Expect `suat`, `max-mode` and `ultra-mode`. To install into a different project,
 npx skills@1.12.2 add ../synthetic-uat --skill suat
 ```
 
-Choose the intended agent and project scope. Refresh discovery in a fresh session. Use each skill's planning-only prompt to test routing. For manual setup, copy the selected complete skill folders into your project's supported discovery directory. Preserve older `iterative-uat` aliases and product-specific supplements. Stop if an update would overwrite local changes. Keep the previous folder and restore it if discovery fails.
+Choose the intended agent and project scope. Refresh discovery in a fresh session. Use each skill's planning-only prompt to test routing.
+
+## Manual installation
+
+1. Start with a reviewed checkout and a disposable project. Check which project skill directory your agent supports. For agents that support `.agents/skills/`, create that directory inside the project if it is missing.
+2. Pick one source folder from `skills/suat/`, `skills/max-mode/` or `skills/ultra-mode/`. Copy the whole folder into the project skill directory. For example, the S.UAT entry point becomes `.agents/skills/suat/SKILL.md`. Keep the README, agent metadata and any references together. Do not nest an extra `skills` folder.
+3. Check the agent's skill list for the same name in user, shared and project directories. A clean project may still see an older shared copy. If a duplicate exists, stop. Use an isolated profile with only the intended copy enabled. Preserve the original files, private supplements and any `iterative-uat` alias. Back up the original outside every discovery path before an approved update. Do not merge folders in place.
+4. Start a fresh agent session and verify one entry per chosen ID. Try a planning-only prompt from [S.UAT](../skills/suat/README.md), [Max](../skills/max-mode/README.md) or [Ultra](../skills/ultra-mode/README.md). For Speedup, use the explicit skill ID. A normal request should leave both modes off.
+5. To roll back, move only the new copy out of discovery and restore the backup to its original path. Recheck all original files, references, aliases and private supplements. Start a fresh session to confirm discovery. If a change cannot be reconciled, leave it blocked.
 
 ## For the coordinator
 
@@ -26,7 +34,7 @@ Use an agent that can load [Agent Skills](https://agentskills.io/specification).
 
 ## Install from GitHub
 
-Use a new project directory and the [GitHub install command](../README.md). The public source currently supplies S.UAT. Use local checkout instructions for a candidate suite until the released source lists all three. Never put a token in an install command. For a noninteractive, project-local Codex copy with the tested CLI version, run the following in the project root.
+Use a new project directory. The public source currently supplies S.UAT. Use local checkout instructions for a candidate suite until the released source lists all three. Never put a token in an install command. For a noninteractive, project-local Codex copy with the tested CLI version, run the following in the project root.
 
 ```sh
 npx skills@1.12.2 add JediRhymeTrix/synthetic-uat --skill suat --agent codex --copy --yes
@@ -42,7 +50,7 @@ From the repository root, inspect the local package without installing it.
 npx skills@1.12.2 add ./skills/suat --list
 ```
 
-Expect one skill named `suat`. To install locally, drop `--list` and select the intended project agent, or follow the [manual instructions](../README.md#install-from-a-checkout). Inspect third-party CLI code before running it. The [CLI](https://skills.sh/docs/cli) can send aggregate telemetry. Its [source guide](https://github.com/vercel-labs/skills#telemetry) describes the opt-out. Manual copying needs no Node runtime. Check for conflicts before updates. To roll back, restore the previous skill directory or remove only the copy you added.
+Expect one skill named `suat`. To install locally, drop `--list` and select the intended project agent, or follow the [manual instructions](#manual-installation). Inspect third-party CLI code before running it. The [CLI](https://skills.sh/docs/cli) can send aggregate telemetry. Its [source guide](https://github.com/vercel-labs/skills#telemetry) describes the opt-out. Manual copying needs no Node runtime.
 
 ## For a documentation team
 

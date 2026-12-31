@@ -8,9 +8,11 @@ From the suite checkout, inspect with `npx skills@1.12.2 add ./skills/ultra-mode
 
 ## Try a plan
 
-> Use Ultra mode to plan a release while the archive format is undecided. Give one reversible preparation step, its assumption, its stop condition and its verification. Plan only.
+> $ultra-mode Plan a release while the archive format is undecided. Give one reversible preparation step, its assumption, its stop condition and its verification. Plan only.
 
 Expect one isolated trial with an owner and a cheap check, or a clear reason to wait. No speculative result counts as release evidence.
+
+Use this one invocation even when Max is installed. Implicit selection is disabled. Say “Stop Speedup” to opt out.
 
 ## When to skip it
 

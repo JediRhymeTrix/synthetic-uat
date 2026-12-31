@@ -41,7 +41,7 @@ Adjacent tools answer different questions. The [skills CLI](https://github.com/v
 
 1. Before changing any public path, review the actual skill bytes, confirm the supported sync procedure and verify rollback. Preserve the `skills/suat` path, machine IDs and legacy aliases. Keep Speedup as a grouping.
 2. Obtain explicit approval for rename and publication separately. Test the old Git URL and new destination after an authorized change. Confirm a fresh clone, targeted project install, existing lockfile update path, discovery and opt-in behavior. Keep the old name reserved.
-3. Review README, setup commands, generated site, release copy, PresSense README, developer and agent guides, validation, contributor anchors, QA docs, PR template and any wiki. Preserve local anchors. Update the active repository component only once the destination works. Test the Pages base path independently.
+3. Review README, setup commands, generated site, release copy, PresSense README, developer and agent guides, validation, contributor anchors, QA docs, PR template and any wiki. Preserve local anchors. An attribution patch alone leaves the old URL in place. Keep it until the new source, old and new Git redirects, targeted installs, lockfile updates and both Pages routes are verified. Then update the active references and confirm the regenerated PresSense validation page. Keep historical pull requests and released artifacts intact.
 4. If any route fails, pause distribution, use the last verified source and restore affected local copies from backup. Changing the public name back requires owner approval. Never move a release tag.
 
 ## Distribution sequence

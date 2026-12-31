@@ -2,17 +2,21 @@
 name: max-mode
 license: MIT
 description: >-
-  Use only when the user explicitly requests Max mode for the current task. Schedule independent work in parallel and wait for verified prerequisites. Legacy Ultra requests use the compatibility rule below.
+  Use for an explicit Max request, or an explicit Ultra request on a legacy installation without ultra-mode. Never activate for urgency alone. Schedule independent work and wait for verified prerequisites in Max.
 ---
 # Max mode
 
-Use for the user's explicit Max request only. Start authorized independent work immediately. Wait for verified inputs before dependent work. Run a simple sequential task directly when splitting it would cost more than it saves.
+For Max, use `$max-mode` explicitly. Start authorized independent work immediately. Wait for verified inputs before dependent work. Run a simple sequential task directly when splitting it would cost more than it saves. The only other route is the compatibility case below.
 
 ## Compatibility with earlier Max installs
 
-Earlier copies handled explicit Ultra requests too. If a dedicated `ultra-mode` skill is available, let it handle that request once. Only if it is absent and the user expressly asked for Ultra may you prepare a likely downstream step before confirmation. Require a critical-path benefit greater than expected rework and contention. Record the single most likely branch, assumed input, verifier, cheapest check, resource cost and stop condition. Use a disposable fixture or isolated branch. Ask authorized platform experts to challenge assumptions and rank outcomes before spending time. Keep provisional work separate. On receipt of the verified input, reconcile, rebase and recheck or discard the trial promptly. Never use assumptions to authorize external actions, production access, installation or publication.
+Use one handler per request. When the dedicated Ultra skill is installed, only `$ultra-mode` handles an Ultra request. If this handler was selected instead, point to the dedicated invocation and stop here. Do not start a second handler. If availability is unknown, verify discovery before deciding.
+
+Only on a confirmed Max-only installation, an explicit request such as “$max-mode use legacy Ultra for this task” selects Ultra behavior here. Require a critical-path benefit greater than expected rework and contention. Record the single most likely branch, assumed input, verifier, cheapest check, resource cost and stop condition. Use a disposable fixture or isolated branch. If platform risk warrants review and consultation is authorized, ask experts to challenge assumptions and rank outcomes before spending time. Keep provisional work separate. On receipt of the verified input, reconcile, rebase and recheck or discard the trial promptly. Never use assumptions to authorize external actions, production access, installation or publication.
 
 ## Scheduling and safeguards
+
+- A request to stop, disable or discuss a mode does not activate it. End the mode on opt-out or task completion. Do not carry it into a new task. Planning-only requests authorize no execution or delegation.
 
 - Stay within the requested project and task until the user ends the mode or the work closes. Never opt in by default. Keep the same model, reasoning effort, spend limits and permissions. Use a supported Fast option only if already authorized at those settings. If unavailable, continue without changing settings. Never infer a speed tier from a request.
 - Map prerequisites, the critical path, the owner of each output and the handoff check. Parallelize only authorized, independent tasks. Use disjoint files or isolated worktrees. Assign one integrator. Respect any limit on delegation. Serialize exclusive access to displays, devices, profiles and release actions.

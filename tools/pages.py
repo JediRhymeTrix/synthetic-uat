@@ -51,7 +51,9 @@ def target(source, href):
     file, _, fragment = href.partition("#")
     path = ((ROOT / source).parent / file).resolve().relative_to(ROOT).as_posix() if file else source
     if path == "README.md":
-        need(fragment in {"", "install-from-a-checkout"}, href)
+        if fragment == "install-from-a-checkout":
+            return "setup.html#manual-installation"
+        need(not fragment, href)
         return "index.html#install"
     need(path in ROUTES, f"Unlisted link in {source}: {href}")
     return ROUTES[path] + ("#" + fragment if fragment else "")

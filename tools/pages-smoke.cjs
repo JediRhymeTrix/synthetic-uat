@@ -73,8 +73,17 @@ async function verify() {
       assert.ok((await page.locator("#corrected").innerText()).includes("Selected Cedar"));
       await page.getByRole("link", {name:"Install",exact:true}).click();
       assert.match(await page.locator(".public-source").innerText(), /^npx skills add [\w-]+\/[\w-]+ --skill suat$/);
+      await page.getByRole("link", {name:"Manual setup and upgrades"}).click();
+      assert.ok(page.url().endsWith("/setup.html#manual-installation"));
+      assert.equal(await page.locator("#manual-installation + ol li").count(), 5);
+      await page.getByRole("link", {name:"manual instructions",exact:true}).click();
+      assert.ok(page.url().endsWith("/setup.html#manual-installation"));
+      await page.getByRole("link", {name:"Install",exact:true}).click();
       for (const id of ["max-mode","ultra-mode","suat"]) {
         await page.locator('[data-show="' + id + '"]').click();
+        if (id !== "suat") {
+          assert.ok((await page.locator("#" + id + " p").innerText()).startsWith("$" + id + " "));
+        }
         await page.getByRole("button", {name:"Copy command"}).click();
         assert.equal(await page.evaluate(() => window.testCopy), "npx skills@1.12.2 add . --skill " + id);
         assert.equal(await page.locator(".feedback").innerText(), "Command copied.");

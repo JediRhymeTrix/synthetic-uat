@@ -21,7 +21,17 @@ Select the intended agent and project scope. For one mode, give just its machine
 
 ## Existing users
 
-Older `max-mode` installations handle both names. They can stay in place. To split them, back up the old folder, verify the new Max and Ultra in a disposable project, and then replace the old Max through the same agent's supported update route. Keep each ID in one discovery location. If two handlers respond, stop, disable the duplicate and restore the prior folder. A standalone new Max keeps the explicit Ultra fallback when the dedicated skill is absent. Some agents require invoking the installed skill by ID.
+Older `max-mode` installations handle both names. They can stay in place. To split them, back up the old folder, verify the new Max and Ultra in a disposable project, and then replace the old Max through the same agent's supported update route. Keep each ID in one discovery location. If two handlers respond, stop, disable the duplicate and restore the prior folder.
+
+## Choose one handler
+
+Both skills disable implicit invocation. Use one explicit ID per request.
+
+- For Max, try `$max-mode Plan independent checks while the build runs. Plan only.`
+- With Ultra installed, try `$ultra-mode Plan one reversible step while the archive format is undecided. Plan only.`
+- Only when discovery confirms Max alone, try `$max-mode Use legacy Ultra for this task. Plan one reversible step. Plan only.` If discovery is uncertain, check the skill list before invoking a fallback.
+
+Say “Stop Speedup” to end the mode. A new task starts with both off.
 
 ## Proving an improvement
 

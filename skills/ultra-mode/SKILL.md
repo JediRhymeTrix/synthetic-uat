@@ -6,15 +6,17 @@ description: >-
 ---
 # Ultra mode
 
-Use only for an explicit Ultra request. Follow the same independent scheduling and gates as Max. Prepare a dependent step early only when it shortens the critical path after likely rework and resource contention. Otherwise wait for verified inputs. If both skills are present, handle this request once here.
+Use `$ultra-mode` for an explicit Ultra request. Follow the same independent scheduling and gates as Max. Prepare a dependent step early only when it shortens the critical path after likely rework and resource contention. Otherwise wait for verified inputs. If both skills are present, handle the Ultra request once here. Do not also invoke Max.
 
 ## One provisional step
 
-Record the single most likely branch, assumed input, verifier, cheapest check, resource cost and stop condition. Use a disposable fixture or isolated branch. Ask authorized platform experts to challenge assumptions and rank outcomes before spending time. Keep provisional work separate. On receipt of the verified input, reconcile, rebase and recheck or discard the trial promptly. Never use assumptions to authorize external actions, production access, installation or publication.
+Record the single most likely branch, assumed input, verifier, cheapest check, resource cost and stop condition. Use a disposable fixture or isolated branch. If platform risk warrants review and consultation is authorized, ask experts to challenge assumptions and rank outcomes before spending time. Keep provisional work separate. On receipt of the verified input, reconcile, rebase and recheck or discard the trial promptly. Never use assumptions to authorize external actions, production access, installation or publication.
 
 Example: while an archive layout is unconfirmed, prepare one disposable extraction fixture. If the signed inventory differs, discard or adapt the fixture and retest on the verified layout. A guess about a signer, credential, environment or approval must never start a real operation.
 
 ## Scheduling and safeguards
+
+- A request to stop, disable or discuss a mode does not activate it. End the mode on opt-out or task completion. Do not carry it into a new task. Planning-only requests authorize no execution or delegation.
 
 - Stay within the requested project and task until the user ends the mode or the work closes. Never opt in by default. Keep the same model, reasoning effort, spend limits and permissions. Use a supported Fast option only if already authorized at those settings. If unavailable, continue without changing settings. Never infer a speed tier from a request.
 - Map prerequisites, the critical path, the owner of each output and the handoff check. Parallelize only authorized, independent tasks. Use disjoint files or isolated worktrees. Assign one integrator. Respect any limit on delegation. Serialize exclusive access to displays, devices, profiles and release actions.
