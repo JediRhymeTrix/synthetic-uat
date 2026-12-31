@@ -1,4 +1,24 @@
-# Set up S.UAT
+# Set up The Skill Gap
+
+## Choose your scope
+
+For release acceptance, start with [S.UAT](../skills/suat/README.md). For scheduling, [Speedup](speedup.md) groups [Max](../skills/max-mode/README.md) and [Ultra](../skills/ultra-mode/README.md). Each skill works on its own.
+
+### From a local suite checkout
+
+Inspect the source and pick project scope. With Node.js, npx and an approved CLI, list the available skills from the checkout root.
+
+```sh
+npx skills@1.12.2 add . --list
+```
+
+Expect `suat`, `max-mode` and `ultra-mode`. To install into a different project, run the command there and replace `.` with the quoted path to the reviewed checkout. If that folder is next to your project and still named `synthetic-uat`, use this command.
+
+```sh
+npx skills@1.12.2 add ../synthetic-uat --skill suat
+```
+
+Choose the intended agent and project scope. Refresh discovery in a fresh session. Use each skill's planning-only prompt to test routing. For manual setup, copy the selected complete skill folders into your project's supported discovery directory. Preserve older `iterative-uat` aliases and product-specific supplements. Stop if an update would overwrite local changes. Keep the previous folder and restore it if discovery fails.
 
 ## For the coordinator
 
@@ -6,13 +26,13 @@ Use an agent that can load [Agent Skills](https://agentskills.io/specification).
 
 ## Install from GitHub
 
-Use a new project directory and the [GitHub install command](../README.md). While the repository is private, Git must already have read access. Never put a token in an install command. For a noninteractive, project-local Codex copy with the tested CLI version, run the following in the project root.
+Use a new project directory and the [GitHub install command](../README.md). The public source currently supplies S.UAT. Use local checkout instructions for a candidate suite until the released source lists all three. Never put a token in an install command. For a noninteractive, project-local Codex copy with the tested CLI version, run the following in the project root.
 
 ```sh
 npx skills@1.12.2 add JediRhymeTrix/synthetic-uat --skill suat --agent codex --copy --yes
 ```
 
-Check the installed skill and both references against the intended revision before enabling the agent. Listing, installation and activation are separate checks.
+Check the complete installed directory, including both references, against the intended revision before enabling the agent. Listing, installation and activation are separate checks.
 
 ## Inspect locally
 
