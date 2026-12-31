@@ -14,7 +14,7 @@ with ZipFile(out / "rooms.pyz", "x") as bundle:
         bundle.writestr(entry, (src / name).read_bytes())
 (out / "START-HERE.md").write_bytes((src / "START-HERE.md").read_bytes())
 manifest = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
-                   for p in sorted(out.iterdir()))
+                   for p in sorted(out.iterdir(), key=lambda entry: entry.name.casefold()))
 (out / "SHA256SUMS").write_bytes(manifest.encode())
 print(manifest, end="")
 print("Inventory SHA-256", hashlib.sha256(manifest.encode()).hexdigest())

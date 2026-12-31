@@ -15,6 +15,35 @@ def verify(value, label):
         raise SystemExit(f"Invalid {label}")
 
 
+def verify_suite():
+    home = root / "skills"
+    ids = {"suat", "max-mode", "ultra-mode"}
+    verify({p.parent.name for p in home.glob("*/SKILL.md")} == ids, "skill inventory")
+    scheduling = []
+    for name in sorted(ids):
+        folder = home / name
+        body = (folder / "SKILL.md").read_text(encoding="utf8")
+        meta = (folder / "agents/openai.yaml").read_text(encoding="utf8")
+        readme = (folder / "README.md").read_text(encoding="utf8")
+        verify(body.startswith(f"---\nname: {name}\nlicense: MIT\ndescription: >-\n"),
+               f"{name} metadata")
+        verify(f"${name}" in meta and "## Install" in readme and "## Try a plan" in readme,
+               f"{name} activation example")
+        for page in folder.rglob("*.md"):
+            for url in re.findall(r'\]\(([^)]+)\)', page.read_text(encoding="utf8")):
+                if not url.startswith("https://"):
+                    verify((page.parent / url.split("#")[0]).resolve().is_relative_to(folder),
+                           f"nonportable link in {name}")
+        if name != "suat":
+            verify("allow_implicit_invocation: false" in meta, f"{name} opt-in")
+            scheduling.append(body.split("## Scheduling and safeguards\n", 1)[1])
+    verify(scheduling[0] == scheduling[1], "Speedup rules diverged")
+    print("Three portable skills. Shared scheduling rules agree.")
+
+
+verify_suite()
+
+
 def rows(name):
     with (root / f"docs/evidence/{name}.csv").open(encoding="utf8", newline="") as stream:
         records = list(csv.DictReader(stream))
@@ -126,8 +155,9 @@ for path in root.rglob("*.md"):
         links += 1
 for path in (root / "assets").glob("*.svg"):
     ET.parse(path)
-for tool in ("demo", "lesson"):
+for tool in ("demo", "lesson", "features"):
     output = subprocess.check_output([sys.executable, str(root / f"tools/{tool}.py")], text=True)
-    verify(output == (root / f"docs/{tool}-output.txt").read_text(encoding="utf8"), tool)
+    name = "feature" if tool == "features" else tool
+    verify(output == (root / f"docs/{name}-output.txt").read_text(encoding="utf8"), tool)
 print(dict(lanes), dict(kinds), closed, "scoped closures")
-print(links, "local links checked. Demo and lesson reproduced.")
+print(links, "local links checked. Demo, lesson and packaged feature checks reproduced.")
