@@ -2,7 +2,7 @@
 <h1 align="center">The Skill Gap</h1>
 <p align="center"><strong>Test the release. Test the instructions.</strong></p>
 
-[S.UAT](skills/suat/README.md) · [Speedup](docs/speedup.md) · [Installation](docs/setup.md) · [PresSense case study](docs/pressense.md)
+[S.UAT](skills/suat/README.md) · [Speedup](docs/speedup.md) · [Installation](docs/setup.md) · [Browse the guides](https://jedirhymetrix.github.io/the-skill-gap/) · [PresSense case study](docs/pressense.md)
 
 ## S.UAT · Synthetic user acceptance testing
 
@@ -15,7 +15,7 @@ Your team knows which button to press. A new user has only the guide.
 **Install S.UAT from GitHub** · Requires Node.js, npx and a compatible agent.
 
 ```sh
-npx skills add JediRhymeTrix/synthetic-uat --skill suat
+npx skills add JediRhymeTrix/the-skill-gap --skill suat
 ```
 
 **Try it locally now** · [Run the room picker](docs/demo.md) · [Read the PresSense case](docs/pressense.md) · [Set up your project](docs/setup.md)
@@ -34,7 +34,7 @@ See [a broken guide and a broken Cancel action](docs/demo.md#see-two-seeded-mist
 | Run independent work while a dependency settles | [Max mode](skills/max-mode/README.md) | A map of dependencies and a handoff check |
 | Prepare a likely next step under an explicit assumption | [Ultra mode](skills/ultra-mode/README.md) | One isolated trial and a reason to stop |
 
-[Speedup](docs/speedup.md) groups Max and Ultra. Both are opt-in. Use the reviewed local checkout for these two skills until a suite release is available. The [packaged checks](docs/workflow-evidence.md) show what was measured.
+[Speedup](docs/speedup.md) groups Max and Ultra. Both are opt-in. Choose one by its [skill ID](docs/setup.md#install-from-github). The [packaged checks](docs/workflow-evidence.md) show what was measured.
 
 ## When to use it
 

@@ -29,19 +29,19 @@ Adjacent tools answer different questions. The [skills CLI](https://github.com/v
 
 ## Repository and release gates
 
-- Current public source **synthetic-uat**. Proposed suite slug **the-skill-gap**. Keep the existing name in active commands until the [cutover checks](#repository-transition) pass. Lead with S.UAT and offer Speedup for explicit Max or Ultra scheduling.
+- The suite lives at [JediRhymeTrix/the-skill-gap](https://github.com/JediRhymeTrix/the-skill-gap). Keep the previous repository name reserved so Git redirects continue. Lead with S.UAT and offer Speedup for explicit Max or Ultra requests.
 - Proposed topics — `synthetic-uat`, `user-acceptance-testing`, `agent-skills`, `ai-agents`, `quality-assurance`, `regression-testing`, `documentation-testing`, `test-automation`. [GitHub search](https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories) looks at name, description and topics by default. Keep the machine ID `suat`.
 - The portable skill and repository use the [MIT License](../LICENSE). Check attribution and redistribution rights for every new contribution.
-- Keep the suite draft private until approved. The original S.UAT repository is already public. Verify author metadata, enable private vulnerability reporting and specify a private conduct contact. Keep all transcripts and original captures private. Get a second reader to check the redacted claims.
+- Keep unpublished changes private until approved. Verify author metadata, enable private vulnerability reporting and specify a private conduct contact. Keep all transcripts and original captures private. Get a second reader to check the redacted claims.
 - On a clean checkout verify local discovery, the manual install and prompt, links, workflow lint, package contents and the demo. Conduct an authorized isolated forward test. Record actual platform and agent versions. Do not infer a compatibility list from file format.
-- After approval and verification, list all three IDs at the destination. Verify that a targeted S.UAT install still selects exactly one skill. Review PresSense attribution together with the destination.
+- List all three IDs at the destination after each update. Verify that a targeted S.UAT install still selects exactly one skill. Review PresSense attribution together with the destination.
 - Proposed first release **v0.1.0**. Record the exact reviewed commit, publish notes with tested capabilities and limitations, package each complete skill directory separately and attach SHA-256 checksums. Keep the demo available in source. Require explicit release approval. For a broken release, mark it affected, direct users to restore a known-good copy and ship a corrective tag. Never repoint a tag.
 
 ## Repository transition
 
-1. Before changing any public path, review the actual skill bytes, confirm the supported sync procedure and verify rollback. Preserve the `skills/suat` path, machine IDs and legacy aliases. Keep Speedup as a grouping.
-2. Obtain explicit approval for rename and publication separately. Test the old Git URL and new destination after an authorized change. Confirm a fresh clone, targeted project install, existing lockfile update path, discovery and opt-in behavior. Keep the old name reserved.
-3. Review README, setup commands, generated site, release copy, PresSense README, developer and agent guides, validation, contributor anchors, QA docs, PR template and any wiki. Preserve local anchors. An attribution patch alone leaves the old URL in place. Keep it until the new source, old and new Git redirects, targeted installs, lockfile updates and both Pages routes are verified. Then update the active references and confirm the regenerated PresSense validation page. Keep historical pull requests and released artifacts intact.
+1. Preserve the `skills/suat` path, machine IDs and legacy aliases. Keep Speedup as a grouping. Check private supplements and test rollback on isolated copies.
+2. For a future rename, obtain approval for the repository and Pages separately. Test the old web and Git URLs and the new destination. Recheck targeted installs, frozen lockfile restore, discovery and opt-in behavior. A repository redirect does not redirect Pages or calls to hosted actions.
+3. Verify links in the README, setup commands, generated site, release copy and any wiki. Include the PresSense README, developer handbook, agent guide, validation guide and generated validation page. Preserve contributor anchors, QA terminology, historical pull requests and released artifacts.
 4. If any route fails, pause distribution, use the last verified source and restore affected local copies from backup. Changing the public name back requires owner approval. Never move a release tag.
 
 ## Distribution sequence

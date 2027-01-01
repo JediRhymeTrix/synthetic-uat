@@ -12,10 +12,10 @@ Inspect the source and pick project scope. With Node.js, npx and an approved CLI
 npx skills@1.12.2 add . --list
 ```
 
-Expect `suat`, `max-mode` and `ultra-mode`. To install into a different project, run the command there and replace `.` with the quoted path to the reviewed checkout. If that folder is next to your project and still named `synthetic-uat`, use this command.
+Expect `suat`, `max-mode` and `ultra-mode`. To install into a different project, run the command there and replace `.` with the quoted path to the reviewed checkout. If that folder is next to your project and named `the-skill-gap`, use this command.
 
 ```sh
-npx skills@1.12.2 add ../synthetic-uat --skill suat
+npx skills@1.12.2 add ../the-skill-gap --skill suat
 ```
 
 Choose the intended agent and project scope. Refresh discovery in a fresh session. Use each skill's planning-only prompt to test routing.
@@ -34,13 +34,24 @@ Use an agent that can load [Agent Skills](https://agentskills.io/specification).
 
 ## Install from GitHub
 
-Use a new project directory. The public source currently supplies S.UAT. Use local checkout instructions for a candidate suite until the released source lists all three. Never put a token in an install command. For a noninteractive, project-local Codex copy with the tested CLI version, run the following in the project root.
+Use a new project directory. Inspect the repository first. Use one skill ID per command to install only what you need. Never put a token in an install command. For a noninteractive, project-local Codex copy with the tested CLI version, run the following in the project root.
 
 ```sh
-npx skills@1.12.2 add JediRhymeTrix/synthetic-uat --skill suat --agent codex --copy --yes
+npx skills@1.12.2 add JediRhymeTrix/the-skill-gap --project --skill suat --agent codex --copy --yes --no-config
 ```
 
-Check the complete installed directory, including both references, against the intended revision before enabling the agent. Listing, installation and activation are separate checks.
+For Speedup, substitute `max-mode` or `ultra-mode` for `suat`. Check every installed file against the reviewed revision. Keep the `suat` ID and its `skills/suat/SKILL.md` path. Verify one handler per ID in a fresh session.
+
+### Projects with a lockfile
+
+Keep an untouched copy of `skills-lock.json` and the installed folders. In an isolated project with a copy of that lockfile and no installed skills, restore the exact recorded content first.
+
+```sh
+npx skills@1.12.2 install --frozen-lockfile --agent codex --copy
+npx skills@1.12.2 check suat --project --json
+```
+
+A frozen restore does not migrate the source. To migrate, use a separate clean project with the same unrelated lock entries and the targeted command above. Review the source, commit, skill path and computed hash together. Reject any unexpected skill or unrelated change. Keep the prior working copy until the fresh install and activation pass. If a skill contains private instructions, preserve them separately and arrange a reviewed merge before changing the installation. A whole-folder update may remove local additions.
 
 ## Inspect locally
 
