@@ -1,0 +1,8 @@
+Clean package: both checks passed.
+Three variants distinguished: correct, missing action, wrong clean default.
+Demo passed, targeted check caught missing command in help.
+Demo passed, targeted check caught incorrect capacity.
+Demo passed, targeted check caught wrong confirmation feedback.
+Demo passed, targeted check caught stale guide.
+Four substituted inventories and a post-freeze guide edit blocked before launch.
+Digest format checks: 16 uncached, 13 cached. 16 distinct inventories retained.

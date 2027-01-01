@@ -1,0 +1,95 @@
+<main id="main">
+<section class="intro">
+  <div class="wrap split hero">
+    <div class="lead">
+      <p class="overline">S.UAT <span>/</span> Synthetic user acceptance testing</p>
+      <h1>Can a new user <em>finish the job?</em></h1>
+      <p class="lede">Give a fresh tester the packaged release and its public guide. See where they get stuck, then bring back the person who found each issue to verify the fix.</p>
+      <div class="actions"><a class="button" href="#install">Get S.UAT</a><a class="textlink" href="#room">See an example</a></div>
+    </div>
+    <div class="study">
+      <div class="topline"><strong>PresSense</strong><span>Case study</span></div>
+      <div class="choice" data-choice>
+        <div class="switch" role="group" aria-label="Measured task">
+          <button type="button" data-show="draft" aria-controls="draft" aria-pressed="true">Verification</button>
+          <button type="button" data-show="schedule" aria-controls="schedule" aria-pressed="false">Schedule setup</button>
+        </div>
+        <div id="draft">
+          <h2>From draft to first pass</h2>
+          $timed
+          <p>The guide ended at “Return.” The simulator needed one last “Sit.” The tester had to repeat four captures.</p>
+        </div>
+        <div id="schedule">
+          <h2>Preparing nine steps</h2>
+          $schedule
+          <p>A preset replaced repetitive setup. Running the test still took about four minutes in both trials.</p>
+        </div>
+      </div>
+      <a href="pressense.html">Read the case study</a>
+      <small>One tester per comparison, two revisions. Simulated devices.</small>
+    </div>
+  </div>
+</section>
+<section id="room" class="paper">
+  <div class="wrap split section">
+    <div>
+      <p class="overline">The room picker</p>
+      <h2>$tagline</h2>
+      <p>A booking tool lets you confirm Cedar, draft a switch to Maple and cancel. Should Cedar still be selected?</p>
+      <p>Compare two recorded runs. One command in the guide was wrong. Cancel also erased a confirmed choice.</p>
+      <a class="textlink" href="demo.html">Run the offline example</a>
+    </div>
+    <div class="lesson" data-choice>
+      <div class="switch" role="group" aria-label="Example package">
+        <button type="button" data-show="seeded" aria-controls="seeded" aria-pressed="true">Broken example</button>
+        <button type="button" data-show="corrected" aria-controls="corrected" aria-pressed="false">Corrected</button>
+      </div>
+      $lesson
+      <small>Packaged CLI output · Fictional rooms</small>
+    </div>
+  </div>
+  <div class="wrap split section rule" id="suat-workflow">
+    <div><p class="overline">S.UAT workflow</p><h2>Fresh eyes.<br>Familiar hands.</h2>
+    <p>Keep the new tester free of hints. Give the original finder their own steps on a separate copy.</p>
+    <a class="textlink" href="suat.html">Read the S.UAT guide</a></div>
+    <div class="steps">$workflow</div>
+  </div>
+</section>
+<section id="speedup" class="wrap section">
+  <p class="overline">Speedup</p><h2>Make good use of a wait.</h2>
+  <p>Choose one mode explicitly for the task. Both keep existing permissions, budget and review gates.</p>
+  <div class="modes">
+    <div><svg width="70" height="48" viewBox="0 0 70 48" aria-hidden="true"><path d="M3 9h34M19 24h46M3 39h47"/></svg>
+      <h3>Max mode</h3><p>$max_intro</p><a href="max-mode.html">Use Max</a></div>
+    <div><svg width="70" height="48" viewBox="0 0 70 48" aria-hidden="true"><path d="M3 10h34M3 38h34M20 10c16 0 8 28 28 28h18"/><path d="M48 10h18" stroke-dasharray="3 6"/></svg>
+      <h3>Ultra mode</h3><p>$ultra_intro</p><a href="ultra-mode.html">Use Ultra</a></div>
+  </div>
+  <a class="textlink" href="speedup.html">Compare both modes</a>
+</section>
+<section id="install" class="install">
+  <div class="wrap section split">
+    <div><p class="overline">Installation</p><h2>Start with one skill.</h2>
+    <p>Run the command from a reviewed suite checkout with Node.js and npx. Choose your agent and project scope, then refresh discovery in a fresh session.</p>
+    <p>For the published S.UAT skill, run this in your project instead. Existing installs keep the <code>suat</code> ID.</p>
+    <code class="public-source">$public_install</code>
+    <a class="textlink" href="setup.html#manual-installation">Manual setup and upgrades</a></div>
+    <div class="install-panel" data-choice>
+      <h3>From the suite checkout</h3>
+      <div class="switch" role="group" aria-label="Choose a skill">$commands</div>
+      $plans
+      <div class="feedback" role="status"></div>
+    </div>
+  </div>
+</section>
+<section id="guides" class="wrap section split">
+  <div><p class="overline">Guides</p><h2>Follow the evidence.</h2></div>
+  <div class="links">
+    <a href="pressense.html">PresSense case study</a>
+    <a href="evidence.html">How the comparisons were measured</a>
+    <a href="checks.html">Package checks and missed failures</a>
+    <a href="ci.html">GitHub Actions handoff</a>
+    <a href="live.html">Independent live smoke</a>
+    <a href="run.html">Private run template</a>
+  </div>
+</section>
+</main>

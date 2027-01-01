@@ -1,14 +1,18 @@
 <p align="center"><img src="assets/mark.svg" width="82" alt=""></p>
-<h1 align="center">S.UAT</h1>
-<p align="center"><strong>Test the release. Test the instructions.</strong><br>Synthetic UAT · pronounced “swat”</p>
+<h1 align="center">The Skill Gap</h1>
+<p align="center"><strong>Test the release. Test the instructions.</strong></p>
+
+[S.UAT](skills/suat/README.md) · [Speedup](docs/speedup.md) · [Installation](docs/setup.md) · [PresSense case study](docs/pressense.md)
+
+## S.UAT · Synthetic user acceptance testing
 
 Your team knows which button to press. A new user has only the guide.
 
-**S.UAT** is an agent skill for release acceptance. A fresh tester uses the packaged product with simulated services or devices. The original finder checks each fix on a separate copy. You get a record of what worked, what failed and where testing stopped.
+**S.UAT** (pronounced “swat”) is the flagship skill in The Skill Gap. A fresh tester uses the packaged product with simulated services or devices. The original finder checks each fix on a separate copy. You get a record of what worked, what failed and where testing stopped.
 
 **When it’s time to ship, call in the S.UAT team.**
 
-**Install from GitHub** · Requires Node.js, npx and a compatible agent.
+**Install S.UAT from GitHub** · Requires Node.js, npx and a compatible agent.
 
 ```sh
 npx skills add JediRhymeTrix/synthetic-uat --skill suat
@@ -21,6 +25,16 @@ npx skills add JediRhymeTrix/synthetic-uat --skill suat
 A useful response separates the two testers, asks for missing candidate evidence and reserves real actions for independent approval.
 
 See [a broken guide and a broken Cancel action](docs/demo.md#see-two-seeded-mistakes) side by side. Run `python tools/lesson.py` to reproduce both results offline.
+
+## Pick a skill
+
+| Goal | Skill | Start with |
+| --- | --- | --- |
+| Find where a new user gets stuck | [S.UAT](skills/suat/README.md) | A frozen product and its public guide |
+| Run independent work while a dependency settles | [Max mode](skills/max-mode/README.md) | A map of dependencies and a handoff check |
+| Prepare a likely next step under an explicit assumption | [Ultra mode](skills/ultra-mode/README.md) | One isolated trial and a reason to stop |
+
+[Speedup](docs/speedup.md) groups Max and Ultra. Both are opt-in. Use the reviewed local checkout for these two skills until a suite release is available. The [packaged checks](docs/workflow-evidence.md) show what was measured.
 
 ## When to use it
 
@@ -78,8 +92,8 @@ Start with a substantive fresh run. On revisions, keep both paths unless the [mi
 
 ## Install from a checkout
 
-Inspect [the skill](skills/suat/SKILL.md). Copy the entire `skills/suat` directory into your agent’s project skill directory, keeping its references. For agents that support it, use `.agents/skills/suat/`. Avoid overwriting an existing skill. Refresh discovery and try the prompt above. See [setup and limitations](docs/setup.md).
+To inspect all three folders, run `npx skills@1.12.2 add . --list` at the suite root. Inspect [S.UAT](skills/suat/SKILL.md). Copy the entire `skills/suat` directory into your agent’s project skill directory, keeping its references. For agents that support it, use `.agents/skills/suat/`. Avoid overwriting an existing skill. Refresh discovery and try the prompt above. See [setup and limitations](docs/setup.md).
 
-[Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [Conduct](CODE_OF_CONDUCT.md) · [Release preparation](docs/launch.md)
+[Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [Conduct](CODE_OF_CONDUCT.md) · [Release preparation](docs/launch.md) · [Build the local site](docs/pages.md)
 
 [MIT License](LICENSE) · Copyright © 2026 JediRhymeTrix
