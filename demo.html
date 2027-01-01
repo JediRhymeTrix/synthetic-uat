@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Run S.UAT on the package your users receive. Explore the PresSense evidence and plan parallel work with Speedup.">
+<title>Try the room picker · The Skill Gap</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap head">
+  <a href="index.html" class="brand"><img src="mark.svg" alt="" width="36" height="36">The Skill Gap</a>
+  <nav aria-label="Main">
+    <a href="index.html#suat-workflow">S.UAT</a>
+    <a href="index.html#speedup">Speedup</a>
+    <a href="index.html#guides">Guides</a>
+  </nav>
+  <a href="index.html#install" class="button small">Install</a>
+</div></header>
+<main id="main" class="article wrap"><a class="breadcrumb" href="index.html#guides">Guides &nbsp; / &nbsp; S.UAT</a><article><h1 id="try-the-room-picker">Try the room picker</h1>
+<p>From the checkout root, use Python 3.10+ with no packages or network.</p>
+<pre><code class="language-sh">python tools/freeze.py build/candidate
+python build/candidate/rooms.pyz
+</code></pre>
+<p>The freezer refuses to overwrite an existing candidate. Use a new directory for the next revision. Review <a href="room-guide.html">the user guide</a>. To try a blind round, give a fresh isolated tester only a copy of the three generated files, the rule to use the CLI only and this goal.</p>
+<blockquote>
+<p>Pick a room for four people. Explore changing your mind and recovering from an interruption. Tell me what you tried and where the instructions fell short.</p>
+</blockquote>
+<p>For regression, separately give the original finder another clean copy and their own issue record. A directory alone cannot isolate an agent with access to the repo. Use a separate sandbox and conversation without shared memory. The Python archive contains executable code. Do not allow source inspection during the exercise. No real booking provider exists. Live smoke is inapplicable here.</p>
+<h2 id="developer-demonstration">Developer demonstration</h2>
+<p>Run <code>python tools/demo.py</code> to reproduce <a href="demo-output.txt">the recorded CLI output</a>. It builds twice, verifies both inventories, drives the packaged CLI, checks cancellation, interruption, recovery, invalid input and clean-session isolation, then removes the fixture in a disposable copy and confirms failure. The directory adapter reads only the embedded room list. It cannot make a reservation.</p>
+<p>The recorded run retained Cedar after canceling Maple, kept Maple as a draft during disconnection and accepted it after reconnection. The other copy opened with no choice. These scripted checks do not establish independent user acceptance.</p>
+<h2 id="see-two-seeded-mistakes">See two seeded mistakes</h2>
+<p>Run <code>python tools/lesson.py</code>. The script deliberately changes a disposable copy of the instructions and the app. It drives both packages through the same CLI and prints their separate inventory hashes. See <a href="lesson-output.txt">observed output</a>.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Teaching example</th>
+<th>Seeded copy</th>
+<th>Unchanged sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First command in the guide</td>
+<td><code>browse</code> returned the help hint</td>
+<td><code>list</code> returned both rooms</td>
+</tr>
+<tr>
+<td>Confirm Cedar, draft Maple, cancel</td>
+<td>No selection remained</td>
+<td>Cedar remained selected</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first issue belongs to the guide. The second belongs to the app. These mistakes were planted for teaching. No tester discovered them. Keep this page, the scripts and their outputs away from any blind run.</p>
+<h2 id="one-minute-walkthrough">One-minute walkthrough</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10s</td>
+<td>The ten-minute recovery and the missing seated step</td>
+</tr>
+<tr>
+<td>10–20s</td>
+<td>Freeze the CLI, point out the inventory hash and separate profiles</td>
+</tr>
+<tr>
+<td>20–35s</td>
+<td>List rooms, confirm Cedar, draft Maple, cancel and inspect status</td>
+</tr>
+<tr>
+<td>35–45s</td>
+<td>Draft Maple again, disconnect, confirm, reconnect and retry</td>
+</tr>
+<tr>
+<td>45–55s</td>
+<td>Compare the blind brief with the original finder’s private repro</td>
+</tr>
+<tr>
+<td>55–60s</td>
+<td>Show the coverage boundary and invite a local run</td>
+</tr>
+</tbody>
+</table></div>
+</article></main>
+<footer><div class="wrap foot"><div><b>The Skill Gap</b><span>Agent skills · MIT license</span></div><a href="https://github.com/JediRhymeTrix/the-skill-gap">View on GitHub</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Run S.UAT on the package your users receive. Explore the PresSense evidence and plan parallel work with Speedup.">
+<title>What the checks caught · The Skill Gap</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap head">
+  <a href="index.html" class="brand"><img src="mark.svg" alt="" width="36" height="36">The Skill Gap</a>
+  <nav aria-label="Main">
+    <a href="index.html#suat-workflow">S.UAT</a>
+    <a href="index.html#speedup">Speedup</a>
+    <a href="index.html#guides">Guides</a>
+  </nav>
+  <a href="index.html#install" class="button small">Install</a>
+</div></header>
+<main id="main" class="article wrap"><a class="breadcrumb" href="index.html#guides">Guides &nbsp; / &nbsp; S.UAT</a><article><h1 id="what-the-checks-caught">What the checks caught</h1>
+<p>Run <code>python tools/features.py</code> from the checkout with Python 3.10+. Compare the <a href="feature-output.txt">recorded output</a> with <a href="demo.html">the ordinary room-picker demonstration</a>. The harness builds only local, fictional examples. It never accepts a third-party executable.</p>
+<h2 id="test-the-promise-in-the-package">Test the promise in the package</h2>
+<p>The packaged command lists an offline practice mode. In one altered variant the listing was present but the command did nothing. In another the command worked but a fresh session already started offline. Separate action and clean-default checks distinguished both from the unchanged control. The sample never connects to an external service.</p>
+<p>The existing demonstration verifies cancellation, disconnection, recovery, invalid input and isolation. Four other assertions were missing. For each deliberately altered copy, the old checks passed on the same inventory for which a new assertion found the seeded failure. Both sets passed on the clean control.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Seeded difference</th>
+<th>What the added check observes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cancel disappears from help</td>
+<td>The list of documented commands in the shipped CLI</td>
+</tr>
+<tr>
+<td>Cedar seats three people</td>
+<td>The capacity printed by the embedded directory for a four-person goal</td>
+</tr>
+<tr>
+<td>Selecting Cedar reports no selection</td>
+<td>Feedback immediately after confirmation and the saved state in status</td>
+</tr>
+<tr>
+<td>The guide says to use browse</td>
+<td>The result of the first instruction from the packaged guide</td>
+</tr>
+</tbody>
+</table></div>
+<p>Four packages with a different inventory and one guide edit after freezing were also refused before launching the targeted journey against the original identity. The altered packages were intentionally exercised separately under their own fixture identities. A hash from inside a package alone cannot identify an approved release.</p>
+<p>These are selected teaching cases, not a sample of real defect rates. The original check also caught a general failure in confirmation feedback during development. The targeted example isolates a first-choice failure that the later recovery check misses. Keep both checks. Neither replaces an independent tester.</p>
+<h2 id="reuse-only-the-invariant-work">Reuse only the invariant work</h2>
+<p>The <a href="packages.csv">PresSense inventories</a> contain 16 synthetic packages and 13 distinct desktop digests. The fixture calls a deterministic digest-format check 16 times without reuse and 13 times with reuse. All 16 results match. Every package inventory stays in the test set. This counts calls to one function. No historical builds, test rounds or minutes are claimed as saved.</p>
+<p>For a real cache, bind the exact input bytes, environment, tool version, flags and check scope. Confirm provenance before reuse. Miss or invalidate on any change. A guide change can require a new journey even with the same executable. Ultra's provisional work still needs a test with verified inputs. There is no measured Max versus Ultra wall-clock comparison here.</p>
+<h2 id="what-the-public-campaign-measured">What the public campaign measured</h2>
+<p>The <a href="pressense.html">PresSense case study</a> follows one tester across two revisions per comparison. In rounds 16 and 17 the same schedule took 53 and 4 logged actions to prepare. Execution took about four minutes in both runs. In rounds 09 and 13 the first draft to successful verification took 13:16 and 2:32. The product and guide changed. Neither comparison estimates the effect of installing a skill or establishes a hardware reliability gain.</p>
+</article></main>
+<footer><div class="wrap foot"><div><b>The Skill Gap</b><span>Agent skills · MIT license</span></div><a href="https://github.com/JediRhymeTrix/the-skill-gap">View on GitHub</a></div></footer>
+</body>
+</html>

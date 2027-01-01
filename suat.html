@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Run S.UAT on the package your users receive. Explore the PresSense evidence and plan parallel work with Speedup.">
+<title>S.UAT · The Skill Gap</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap head">
+  <a href="index.html" class="brand"><img src="mark.svg" alt="" width="36" height="36">The Skill Gap</a>
+  <nav aria-label="Main">
+    <a href="index.html#suat-workflow">S.UAT</a>
+    <a href="index.html#speedup">Speedup</a>
+    <a href="index.html#guides">Guides</a>
+  </nav>
+  <a href="index.html#install" class="button small">Install</a>
+</div></header>
+<main id="main" class="article wrap"><a class="breadcrumb" href="index.html#guides">Guides &nbsp; / &nbsp; S.UAT</a><article><h1 id="suat">S.UAT</h1>
+<p>A release can pass CI and still leave a new user stuck. Give a fresh tester the packaged product and the public guide. Bring back the person who found each issue to check the fix on a separate copy.</p>
+<h2 id="install">Install</h2>
+<p>From the suite checkout, inspect the skill with <code>npx skills@1.12.2 add ./skills/suat --list</code>. For a manual install, copy this complete folder to an unused <code>.agents/skills/suat/</code> in a project whose agent supports that layout. Keep both references. Refresh discovery and confirm one <code>suat</code> entry. Back up any prior copy before updating.</p>
+<h2 id="try-a-plan">Try a plan</h2>
+<blockquote>
+<p>Use suat to plan acceptance for a packaged room picker. What should each tester receive, and what would block testing? Plan only. Do not delegate or launch anything.</p>
+</blockquote>
+<p>Look for a fixed package and guide, independent testers, isolated adapters, a stopping rule and a separate decision about real-world testing. Skip this workflow for internal changes that have no user-visible effect.</p>
+<h2 id="run-a-round">Run a round</h2>
+<ol>
+<li>Match each promised feature to an observable result in the exact package. Freeze the guide, dependencies, fixtures and both builds.</li>
+<li>Give the new tester a neutral goal. Only the original finder gets their own reproduction steps, on a different clean copy.</li>
+<li>Audit actions and results. Fix product and docs together. Repeat within the agreed limit and record any remaining gaps.</li>
+<li>After synthetic closure, obtain separate authorization for independent native smoke. Record physical observations separately.</li>
+</ol>
+<p>See <a href="suat-rules.html">the coordinator playbook</a>, <a href="coverage.html">evidence rules</a> and <a href="live.html">live boundaries</a>. Keep these materials away from a blind tester. A skill does not supply a sandbox, an independent reviewer or permission to deploy.</p>
+</article></main>
+<footer><div class="wrap foot"><div><b>The Skill Gap</b><span>Agent skills · MIT license</span></div><a href="https://github.com/JediRhymeTrix/the-skill-gap">View on GitHub</a></div></footer>
+</body>
+</html>

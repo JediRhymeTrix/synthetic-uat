@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Run S.UAT on the package your users receive. Explore the PresSense evidence and plan parallel work with Speedup.">
+<title>How we counted the PresSense runs · The Skill Gap</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap head">
+  <a href="index.html" class="brand"><img src="mark.svg" alt="" width="36" height="36">The Skill Gap</a>
+  <nav aria-label="Main">
+    <a href="index.html#suat-workflow">S.UAT</a>
+    <a href="index.html#speedup">Speedup</a>
+    <a href="index.html#guides">Guides</a>
+  </nav>
+  <a href="index.html#install" class="button small">Install</a>
+</div></header>
+<main id="main" class="article wrap"><a class="breadcrumb" href="index.html#guides">Guides &nbsp; / &nbsp; S.UAT</a><article><h1 id="how-we-counted-the-pressense-runs">How we counted the PresSense runs</h1>
+<p>The <a href="rounds.csv">rounds</a>, <a href="issues.csv">findings</a>, <a href="coverage.csv">exceptions</a> and <a href="packages.csv">package inventories</a> identify the historical slice. <a href="timing.csv">Timing observations</a> contain only event labels, record numbers within a run and relative times. Run <code>python tools/check.py</code> from the repository root to recalculate the comparisons.</p>
+<h2 id="compare-the-same-visible-states">Compare the same visible states</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rounds</th>
+<th>Start</th>
+<th>End</th>
+<th style="text-align:right">Elapsed</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09</td>
+<td>Frame 71, learned draft matches Sit</td>
+<td>Frame 83, first recorded pass</td>
+<td style="text-align:right">796 s</td>
+<td>Frame 76 recorded failure at 188 s. The next 608 s included rebuilding the queue, four new captures and another verification.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Frame 37, learned draft matches Sit</td>
+<td>Frame 48, first recorded pass</td>
+<td style="text-align:right">152 s</td>
+<td>The corrected schedule included a seated interval. The first recorded verification passed.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Record 71, focus the first duration</td>
+<td>Record 123, queue the ninth row</td>
+<td style="text-align:right">167.220 s</td>
+<td>53 consecutive action records, including nine additions. Excludes the earlier failed drag attempts.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Record 14, request example</td>
+<td>Record 17, confirm replacement</td>
+<td style="text-align:right">10.982 s</td>
+<td>Four action records. The tester first kept a custom row, reopened the preset and approved replacement.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Record 124, Run</td>
+<td>Record 148, Finish verification</td>
+<td style="text-align:right">238.267 s</td>
+<td>Manual schedule</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Record 36, Run</td>
+<td>Record 63, Finish verification</td>
+<td style="text-align:right">239.148 s</td>
+<td>Preset schedule</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first pair uses local screenshot archive timestamps at two-second resolution. We checked the visible draft and verdict in the images. Both starts show a fitted model matching Sit, after the initial captures. Both ends show a passing independent recording. On the revised build the preceding image showed only the Fit button. We excluded it. File creation and capture can lag interaction. Treat the times as approximate.</p>
+<p>The second pair uses timestamps on the tester's consecutive journey records. We counted both endpoints. A record can represent a key press, selection or another action. These counts are not physical clicks. The initial focus and preset request are different ways to begin entering the same schedule. The presets did not start running automatically. The later run included unrelated display and focus checks between setup and Run, so we time setup and execution separately.</p>
+<p>The published schedules in rounds 16 and 17 matched in all nine rows. In order, they specified Sit 25 s, Lean 20 s, Away 20 s, Return 20 s, Sit 60 s, Lean 15 s, Away 68.5 s, Return 2 s and Sit 30 s. The tester could finish before the final interval expired.</p>
+<h2 id="interpret-the-differences">Interpret the differences</h2>
+<ul>
+<li>Draft to pass took about <strong>10:44 less</strong>. Of the earlier interval, <strong>10:08</strong> elapsed after the visible failure. That recovery period is included in the original 13:16.</li>
+<li>Preparing the schedule took about <strong>2:36 less</strong>. Execution took <strong>0.881 s longer</strong> in the recorded comparison. Both journeys ended with a pass.</li>
+<li>Each comparison follows one returning tester across two revisions. The two pairs involve different testers. Familiarity, timing choices, interface changes and automation latency can all affect elapsed time. Never add the differences together, project them across users or treat them as developer labor saved.</li>
+<li>These runs all used S.UAT. The project has no matched time study of manual testing before adoption. The differences describe specific changes made during the process.</li>
+</ul>
+<h2 id="count-failures-without-double-counting">Count failures without double-counting</h2>
+<p>A review round can reveal several issues and still complete. Of 42 selected findings, 23 originated in fresh UI journeys, 15 during original-finder regression and four in a blocked launch's guide review. Count each issue once at first observation. A returning tester can find a new problem while verifying an old one. Fourteen distinct rounds contributed findings. Neither that number nor the 16 package snapshots counts failed builds.</p>
+<p>A rejected calibration can be the correct product behavior. An unavailable permission is a coverage limit. A failed user task, a blocked action, a new finding and a failed build are four different observations. The ledgers preserve those distinctions. We withheld raw transcripts and screenshots. The checks reproduce the published arithmetic, without independently authenticating private records.</p>
+<h2 id="which-build-was-tested">Which build was tested</h2>
+<p>The <a href="packages.csv">package table</a> binds each round to a frozen inventory and desktop SHA-256. Across 16 synthetic inventories, 13 distinct desktop files appear. Full manifest comparison against the preceding snapshot found only Markdown changes in R3-docs (five files), R3-docs2 (two) and R5-closure2-docs (one). R5C2-native sits outside the synthetic count. These package names are local evidence labels. No claim is made that each was a public release, that any listing was deleted or that each required a separate failed build.</p>
+<p>Two earlier developer checkpoints have separate recorded Windows desktop hashes. The recovery-only build beginning <code>b1d1da535917</code> passed 9 native, 82 Rust and 35 offline checks but lacked combined parity. The combined build beginning <code>6b360977991b</code> passed 11 native, 113 Rust and 35 offline checks after a compiler correction. Its source revision was recorded as the baseline in the first fixture manifest. Neither checkpoint adds a synthetic round. The earlier stopped launch concerns readiness to test and is separate from round 05.</p>
+<p>The <a href="https://github.com/JediRhymeTrix/PresSense/releases">public release history</a> also lists <a href="https://github.com/JediRhymeTrix/PresSense/releases/tag/v0.2.0-alpha.12">alpha.12</a> and earlier versions. The <a href="https://api.github.com/repos/JediRhymeTrix/PresSense/releases/tags/v0.2.0-alpha.13">alpha.13 release metadata</a> records publication on Dec 25, 2026 at 04:09:31 UTC. The earlier owner report was at approximately 22:50 UTC on Dec 23. The public Windows ZIP digest starts with <code>f8888b0a6c73</code>. The earlier native smoke ZIP digest starts with <code>c2194e58b301</code>. They are different archives. The smoke does not certify the published bytes.</p>
+<p>The owner observations are paraphrases from private conversations. The engineering continuity observation comes from a separate hardware investigation. Neither is a synthetic test result. No personal identifiers, test transcripts or device records are needed to recount the published evidence.</p>
+</article></main>
+<footer><div class="wrap foot"><div><b>The Skill Gap</b><span>Agent skills · MIT license</span></div><a href="https://github.com/JediRhymeTrix/the-skill-gap">View on GitHub</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Run S.UAT on the package your users receive. Explore the PresSense evidence and plan parallel work with Speedup.">
+<title>Set up The Skill Gap · The Skill Gap</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap head">
+  <a href="index.html" class="brand"><img src="mark.svg" alt="" width="36" height="36">The Skill Gap</a>
+  <nav aria-label="Main">
+    <a href="index.html#suat-workflow">S.UAT</a>
+    <a href="index.html#speedup">Speedup</a>
+    <a href="index.html#guides">Guides</a>
+  </nav>
+  <a href="index.html#install" class="button small">Install</a>
+</div></header>
+<main id="main" class="article wrap"><a class="breadcrumb" href="index.html#guides">Guides &nbsp; / &nbsp; S.UAT</a><article><h1 id="set-up-the-skill-gap">Set up The Skill Gap</h1>
+<h2 id="choose-your-scope">Choose your scope</h2>
+<p>For release acceptance, start with <a href="suat.html">S.UAT</a>. For scheduling, <a href="speedup.html">Speedup</a> groups <a href="max-mode.html">Max</a> and <a href="ultra-mode.html">Ultra</a>. Each skill works on its own.</p>
+<h3 id="from-a-local-suite-checkout">From a local suite checkout</h3>
+<p>Inspect the source and pick project scope. With Node.js, npx and an approved CLI, list the available skills from the checkout root.</p>
+<pre><code class="language-sh">npx skills@1.12.2 add . --list
+</code></pre>
+<p>Expect <code>suat</code>, <code>max-mode</code> and <code>ultra-mode</code>. To install into a different project, run the command there and replace <code>.</code> with the quoted path to the reviewed checkout. If that folder is next to your project and named <code>the-skill-gap</code>, use this command.</p>
+<pre><code class="language-sh">npx skills@1.12.2 add ../the-skill-gap --skill suat
+</code></pre>
+<p>Choose the intended agent and project scope. Refresh discovery in a fresh session. Use each skill's planning-only prompt to test routing.</p>
+<h2 id="manual-installation">Manual installation</h2>
+<ol>
+<li>Start with a reviewed checkout and a disposable project. Check which project skill directory your agent supports. For agents that support <code>.agents/skills/</code>, create that directory inside the project if it is missing.</li>
+<li>Pick one source folder from <code>skills/suat/</code>, <code>skills/max-mode/</code> or <code>skills/ultra-mode/</code>. Copy the whole folder into the project skill directory. For example, the S.UAT entry point becomes <code>.agents/skills/suat/SKILL.md</code>. Keep the README, agent metadata and any references together. Do not nest an extra <code>skills</code> folder.</li>
+<li>Check the agent's skill list for the same name in user, shared and project directories. A clean project may still see an older shared copy. If a duplicate exists, stop. Use an isolated profile with only the intended copy enabled. Preserve the original files, private supplements and any <code>iterative-uat</code> alias. Back up the original outside every discovery path before an approved update. Do not merge folders in place.</li>
+<li>Start a fresh agent session and verify one entry per chosen ID. Try a planning-only prompt from <a href="suat.html">S.UAT</a>, <a href="max-mode.html">Max</a> or <a href="ultra-mode.html">Ultra</a>. For Speedup, use the explicit skill ID. A normal request should leave both modes off.</li>
+<li>To roll back, move only the new copy out of discovery and restore the backup to its original path. Recheck all original files, references, aliases and private supplements. Start a fresh session to confirm discovery. If a change cannot be reconciled, leave it blocked.</li>
+</ol>
+<h2 id="for-the-coordinator">For the coordinator</h2>
+<p>Use an agent that can load <a href="https://agentskills.io/specification">Agent Skills</a>. Check the target directory in its documentation. Choose project scope first. A user-level install affects other projects and should be deliberate. Keep the machine name <code>suat</code>. Install only one copy.</p>
+<h2 id="install-from-github">Install from GitHub</h2>
+<p>Use a new project directory. Inspect the repository first. Use one skill ID per command to install only what you need. Never put a token in an install command. For a noninteractive, project-local Codex copy with the tested CLI version, run the following in the project root.</p>
+<pre><code class="language-sh">npx skills@1.12.2 add JediRhymeTrix/the-skill-gap --project --skill suat --agent codex --copy --yes --no-config
+</code></pre>
+<p>For Speedup, substitute <code>max-mode</code> or <code>ultra-mode</code> for <code>suat</code>. Check every installed file against the reviewed revision. Keep the <code>suat</code> ID and its <code>skills/suat/SKILL.md</code> path. Verify one handler per ID in a fresh session.</p>
+<h3 id="projects-with-a-lockfile">Projects with a lockfile</h3>
+<p>Keep an untouched copy of <code>skills-lock.json</code> and the installed folders. In an isolated project with a copy of that lockfile and no installed skills, restore the exact recorded content first.</p>
+<pre><code class="language-sh">npx skills@1.12.2 install --frozen-lockfile --agent codex --copy
+npx skills@1.12.2 check suat --project --json
+</code></pre>
+<p>A frozen restore does not migrate the source. To migrate, use a separate clean project with the same unrelated lock entries and the targeted command above. Review the source, commit, skill path and computed hash together. Reject any unexpected skill or unrelated change. Keep the prior working copy until the fresh install and activation pass. If a skill contains private instructions, preserve them separately and arrange a reviewed merge before changing the installation. A whole-folder update may remove local additions.</p>
+<h2 id="inspect-locally">Inspect locally</h2>
+<p>From the repository root, inspect the local package without installing it.</p>
+<pre><code class="language-sh">npx skills@1.12.2 add ./skills/suat --list
+</code></pre>
+<p>Expect one skill named <code>suat</code>. To install locally, drop <code>--list</code> and select the intended project agent, or follow the <a href="setup.html#manual-installation">manual instructions</a>. Inspect third-party CLI code before running it. The <a href="https://skills.sh/docs/cli">CLI</a> can send aggregate telemetry. Its <a href="https://github.com/vercel-labs/skills#telemetry">source guide</a> describes the opt-out. Manual copying needs no Node runtime.</p>
+<h2 id="for-a-documentation-team">For a documentation team</h2>
+<p>Freeze the user guide, filenames and local links alongside a matching product. For a docs-only evaluation, supply the public pages and an ordinary user goal. Ask the reader to locate prerequisites, follow navigation and identify contradictory or missing steps. Record page and section references. Mark execution unverified if the reader cannot run the app. Reading alone never substitutes for the first substantive journey.</p>
+<h2 id="for-a-repository-owner">For a repository owner</h2>
+<ol>
+<li>Finish developer checks. Record source revision, package and guide hashes, dependencies and <a href="run.html">adapter boundaries</a>. Pair the real release with the synthetic build. Compare code paths and show that unplugged, stale, invalid and interrupted inputs cannot fall through to live systems.</li>
+<li>Freeze an allowlist of user-facing files. Use a clean profile per tester. Block source, developer notes, external services, production credentials and shared session memory. Treat the artifact as untrusted code. Isolate it at the OS or service boundary. A simulator label alone is insufficient.</li>
+<li>Authorize independent sessions before dispatch. For a first run say, “Set this up using the included guide and try your normal work. Stay inside the supplied simulation. Record what you tried, anything unclear and where you stopped.” Add explicit safety limits. Never seed expected answers. Serialize access to a visible desktop.</li>
+<li>On revisions use another clean copy for each original finder. Give them only their <a href="issue.html">own repro</a>. If unavailable, record a blocked retest. A new tester cannot inherit closure authority.</li>
+<li>Audit complete chronological transcripts, confirmations, retries, denied actions and evidence. Deduplicate issues. Fix product and guide together, freeze new hashes and repeat within an agreed budget. Stop on unresolved safety or coverage gaps. Cap the example at three rounds before human replanning.</li>
+<li>Only after synthetic closure, arrange the <a href="live.html">separately authorized smoke</a>. Keep physical verification, rollout and publication decisions separate.</li>
+</ol>
+<p>For a web product, replace mail, billing and identity providers with isolated adapters. For desktop software, substitute camera, display, startup and notification boundaries. For a CLI, drive the packaged command against disposable data. No browser driver, hardware simulator or credential broker is bundled.</p>
+</article></main>
+<footer><div class="wrap foot"><div><b>The Skill Gap</b><span>Agent skills · MIT license</span></div><a href="https://github.com/JediRhymeTrix/the-skill-gap">View on GitHub</a></div></footer>
+</body>
+</html>

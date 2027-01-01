@@ -1,6 +1,0 @@
-interface:
-  display_name: "Max mode"
-  short_description: "Schedule independent work while dependencies settle"
-  default_prompt: "Use $max-mode to plan the work and identify verification gates."
-policy:
-  allow_implicit_invocation: false

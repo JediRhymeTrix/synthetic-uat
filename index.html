@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Run S.UAT on the package your users receive. Explore the PresSense evidence and plan parallel work with Speedup.">
+<title>The Skill Gap</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap head">
+  <a href="index.html" class="brand"><img src="mark.svg" alt="" width="36" height="36">The Skill Gap</a>
+  <nav aria-label="Main">
+    <a href="index.html#suat-workflow">S.UAT</a>
+    <a href="index.html#speedup">Speedup</a>
+    <a href="index.html#guides">Guides</a>
+  </nav>
+  <a href="index.html#install" class="button small">Install</a>
+</div></header>
+<main id="main">
+<section class="intro">
+  <div class="wrap split hero">
+    <div class="lead">
+      <p class="overline">S.UAT <span>/</span> Synthetic user acceptance testing</p>
+      <h1>Can a new user <em>finish the job?</em></h1>
+      <p class="lede">Give a fresh tester the packaged release and its public guide. See where they get stuck, then bring back the person who found each issue to verify the fix.</p>
+      <div class="actions"><a class="button" href="#install">Get S.UAT</a><a class="textlink" href="#room">See an example</a></div>
+    </div>
+    <div class="study">
+      <div class="topline"><strong>PresSense</strong><span>Case study</span></div>
+      <div class="choice" data-choice>
+        <div class="switch" role="group" aria-label="Measured task">
+          <button type="button" data-show="draft" aria-controls="draft" aria-pressed="true">Verification</button>
+          <button type="button" data-show="schedule" aria-controls="schedule" aria-pressed="false">Schedule setup</button>
+        </div>
+        <div id="draft">
+          <h2>From draft to first pass</h2>
+          <div class="bar"><span>Earlier</span><b>13:16</b><div class="track"><i style="width:100.0%"></i></div></div><div class="bar"><span>Revised</span><b>2:32</b><div class="track"><i style="width:19.1%"></i></div></div>
+          <p>The guide ended at “Return.” The simulator needed one last “Sit.” The tester had to repeat four captures.</p>
+        </div>
+        <div id="schedule">
+          <h2>Preparing nine steps</h2>
+          <div class="bar"><span>Earlier</span><b>2:47</b><div class="track"><i style="width:100.0%"></i></div></div><div class="bar"><span>Revised</span><b>0:11</b><div class="track"><i style="width:6.57%"></i></div></div>
+          <p>A preset replaced repetitive setup. Running the test still took about four minutes in both trials.</p>
+        </div>
+      </div>
+      <a href="pressense.html">Read the case study</a>
+      <small>One tester per comparison, two revisions. Simulated devices.</small>
+    </div>
+  </div>
+</section>
+<section id="room" class="paper">
+  <div class="wrap split section">
+    <div>
+      <p class="overline">The room picker</p>
+      <h2>Test the release. Test the instructions.</h2>
+      <p>A booking tool lets you confirm Cedar, draft a switch to Maple and cancel. Should Cedar still be selected?</p>
+      <p>Compare two recorded runs. One command in the guide was wrong. Cancel also erased a confirmed choice.</p>
+      <a class="textlink" href="demo.html">Run the offline example</a>
+    </div>
+    <div class="lesson" data-choice>
+      <div class="switch" role="group" aria-label="Example package">
+        <button type="button" data-show="seeded" aria-controls="seeded" aria-pressed="true">Broken example</button>
+        <button type="button" data-show="corrected" aria-controls="corrected" aria-pressed="false">Corrected</button>
+      </div>
+      <dl id="seeded"><dt>browse</dt><dd>Enter help for commands.</dd><dt>confirm Cedar, draft Maple, cancel, status</dt><dd>Selected None | Draft None</dd></dl><dl id="corrected"><dt>list</dt><dd>Cedar seats 4, Maple seats 8</dd><dt>confirm Cedar, draft Maple, cancel, status</dt><dd>Selected Cedar | Draft None</dd></dl>
+      <small>Packaged CLI output · Fictional rooms</small>
+    </div>
+  </div>
+  <div class="wrap split section rule" id="suat-workflow">
+    <div><p class="overline">S.UAT workflow</p><h2>Fresh eyes.<br>Familiar hands.</h2>
+    <p>Keep the new tester free of hints. Give the original finder their own steps on a separate copy.</p>
+    <a class="textlink" href="suat.html">Read the S.UAT guide</a></div>
+    <div class="steps"><ol>
+<li>Match each promised feature to an observable result in the exact package. Freeze the guide, dependencies, fixtures and both builds.</li>
+<li>Give the new tester a neutral goal. Only the original finder gets their own reproduction steps, on a different clean copy.</li>
+<li>Audit actions and results. Fix product and docs together. Repeat within the agreed limit and record any remaining gaps.</li>
+<li>After synthetic closure, obtain separate authorization for independent native smoke. Record physical observations separately.</li>
+</ol>
+</div>
+  </div>
+</section>
+<section id="speedup" class="wrap section">
+  <p class="overline">Speedup</p><h2>Make good use of a wait.</h2>
+  <p>Choose one mode explicitly for the task. Both keep existing permissions, budget and review gates.</p>
+  <div class="modes">
+    <div><svg width="70" height="48" viewBox="0 0 70 48" aria-hidden="true"><path d="M3 9h34M19 24h46M3 39h47"/></svg>
+      <h3>Max mode</h3><p>The build is running. Check the public guide and prepare test fixtures while it finishes. Wait for the verified package before testing the installer.</p><a href="max-mode.html">Use Max</a></div>
+    <div><svg width="70" height="48" viewBox="0 0 70 48" aria-hidden="true"><path d="M3 10h34M3 38h34M20 10c16 0 8 28 28 28h18"/><path d="M48 10h18" stroke-dasharray="3 6"/></svg>
+      <h3>Ultra mode</h3><p>The package format is still under review. Prepare a disposable test against the likeliest format, then check that assumption against the actual package before using any result.</p><a href="ultra-mode.html">Use Ultra</a></div>
+  </div>
+  <a class="textlink" href="speedup.html">Compare both modes</a>
+</section>
+<section id="install" class="install">
+  <div class="wrap section split">
+    <div><p class="overline">Installation</p><h2>Start with one skill.</h2>
+    <p>Run the command from a reviewed suite checkout with Node.js and npx. Choose your agent and project scope, then refresh discovery in a fresh session.</p>
+    <p>For the published S.UAT skill, run this in your project instead. Existing installs keep the <code>suat</code> ID.</p>
+    <code class="public-source">npx skills add JediRhymeTrix/the-skill-gap --skill suat</code>
+    <a class="textlink" href="setup.html#manual-installation">Manual setup and upgrades</a></div>
+    <div class="install-panel" data-choice>
+      <h3>From the suite checkout</h3>
+      <div class="switch" role="group" aria-label="Choose a skill"><button type="button" data-show="suat" aria-controls="suat" aria-pressed="true">S.UAT</button><button type="button" data-show="max-mode" aria-controls="max-mode" aria-pressed="false">Max mode</button><button type="button" data-show="ultra-mode" aria-controls="ultra-mode" aria-pressed="false">Ultra mode</button></div>
+      <div id="suat" class="plan"><div class="cmd"><code>npx skills@1.12.2 add . --skill suat</code><button type="button" data-copy>Copy command</button></div><h3>Try a planning prompt</h3><p>Use suat to plan acceptance for a packaged room picker. What should each tester receive, and what would block testing? Plan only. Do not delegate or launch anything.</p><a href="suat.html">Read the S.UAT guide</a></div><div id="max-mode" class="plan"><div class="cmd"><code>npx skills@1.12.2 add . --skill max-mode</code><button type="button" data-copy>Copy command</button></div><h3>Try a planning prompt</h3><p>$max-mode Plan a release with one build, a docs check and a packaged smoke test. Show dependencies and the first handoff. Plan only.</p><a href="max-mode.html">Read the Max mode guide</a></div><div id="ultra-mode" class="plan"><div class="cmd"><code>npx skills@1.12.2 add . --skill ultra-mode</code><button type="button" data-copy>Copy command</button></div><h3>Try a planning prompt</h3><p>$ultra-mode Plan a release while the archive format is undecided. Give one reversible preparation step, its assumption, its stop condition and its verification. Plan only.</p><a href="ultra-mode.html">Read the Ultra mode guide</a></div>
+      <div class="feedback" role="status"></div>
+    </div>
+  </div>
+</section>
+<section id="guides" class="wrap section split">
+  <div><p class="overline">Guides</p><h2>Follow the evidence.</h2></div>
+  <div class="links">
+    <a href="pressense.html">PresSense case study</a>
+    <a href="evidence.html">How the comparisons were measured</a>
+    <a href="checks.html">Package checks and missed failures</a>
+    <a href="ci.html">GitHub Actions handoff</a>
+    <a href="live.html">Independent live smoke</a>
+    <a href="run.html">Private run template</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap foot"><div><b>The Skill Gap</b><span>Agent skills · MIT license</span></div><a href="https://github.com/JediRhymeTrix/the-skill-gap">View on GitHub</a></div></footer>
+</body>
+</html>

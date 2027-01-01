@@ -1,4 +1,0 @@
-interface:
-  display_name: "S.UAT"
-  short_description: "Run independent docs-only synthetic acceptance checks"
-  default_prompt: "Use $suat to plan synthetic acceptance for a frozen release."

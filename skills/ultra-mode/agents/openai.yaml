@@ -1,6 +1,0 @@
-interface:
-  display_name: "Ultra mode"
-  short_description: "Prepare one reversible next step under an explicit assumption"
-  default_prompt: "Use $ultra-mode to plan the work and identify verification gates."
-policy:
-  allow_implicit_invocation: false

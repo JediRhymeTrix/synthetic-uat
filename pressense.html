@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Run S.UAT on the package your users receive. Explore the PresSense evidence and plan parallel work with Speedup.">
+<title>PresSense · The missing instruction that cost a second run · The Skill Gap</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap head">
+  <a href="index.html" class="brand"><img src="mark.svg" alt="" width="36" height="36">The Skill Gap</a>
+  <nav aria-label="Main">
+    <a href="index.html#suat-workflow">S.UAT</a>
+    <a href="index.html#speedup">Speedup</a>
+    <a href="index.html#guides">Guides</a>
+  </nav>
+  <a href="index.html#install" class="button small">Install</a>
+</div></header>
+<main id="main" class="article wrap"><a class="breadcrumb" href="index.html#guides">Guides &nbsp; / &nbsp; S.UAT</a><article><h1 id="pressense--the-missing-instruction-that-cost-a-second-run">PresSense · The missing instruction that cost a second run</h1>
+<p>The tester had done everything the guide asked. They sat down, leaned back, stepped away and returned. PresSense had collected <strong>four sets of 30 readings</strong>. It even recognized the return.</p>
+<p>Then the screen said <strong>Holdout did not pass</strong>.</p>
+<p>PresSense uses radar to decide when to put displays to sleep. A bad setting could turn a screen off while someone is sitting at their desk. Before accepting new settings, the app checks them against a second, independent recording. That safeguard worked. The guide had left the tester one step short.</p>
+<p><img src="impact.svg" alt="Observed times in two separate comparisons. Fitted draft to passing verification went from 13:16 to 2:32. Schedule setup went from 2:47 to 0:11." /></p>
+<h2 id="ten-minutes-spent-recovering-from-one-missing-step">Ten minutes spent recovering from one missing step</h2>
+<p><strong>Rounds 09 and 13 · Same tester, revised guide and build</strong></p>
+<p>The instructions ended the virtual sequence at <strong>Return</strong>. To a person, returning to a desk includes sitting down. To the simulator, Return meant someone was still moving. It needed one last <strong>Sit</strong>. Switching windows to correct the scene by hand would interrupt the recording.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>What the app saw</th>
+<th style="text-align:right">First attempt</th>
+<th style="text-align:right">Revised sequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distinct readings in the final second of settled sitting</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>Time positively matched as seated after return</td>
+<td style="text-align:right">0 s</td>
+<td style="text-align:right">8.2 s</td>
+</tr>
+<tr>
+<td>Postures recaptured after a failed check</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>First fitted draft on screen to first recorded pass</td>
+<td style="text-align:right">13:16</td>
+<td style="text-align:right">2:32</td>
+</tr>
+</tbody>
+</table></div>
+<p>The original tester rebuilt the schedule, reconnected and recorded every posture again. <strong>10:08 elapsed from the failure to the pass.</strong> That recovery took longer than the entire revised check. The correction made the final seated interval explicit. The same finder followed the revised instructions and passed on the first recorded attempt. The model remained unapplied.</p>
+<h2 id="nine-rows-of-setup-before-a-four-minute-test">Nine rows of setup before a four-minute test</h2>
+<p><strong>Rounds 16 and 17 · A different tester, the same nine durations</strong></p>
+<p>A fresh tester had another problem. They had to build the schedule one duration at a time. The control for adding a step was easy to miss, and choosing a scene immediately changed the room. Two attempts to select digits by dragging failed before the tester switched to the keyboard.</p>
+<p>The revised workstation offered a preset. The tester deliberately loaded it over a custom row, chose <strong>Keep</strong>, checked that the row survived, then loaded it again and chose <strong>Replace</strong>. All nine steps matched the guide. The room stayed put until the tester chose <strong>Run</strong>.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Observed work</th>
+<th style="text-align:right">Manual schedule</th>
+<th style="text-align:right">Preset with overwrite check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logged setup actions</td>
+<td style="text-align:right">53</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Schedule entry</td>
+<td style="text-align:right">2:47</td>
+<td style="text-align:right">0:11</td>
+</tr>
+<tr>
+<td>Run to Finish verification</td>
+<td style="text-align:right">3:58</td>
+<td style="text-align:right">3:59</td>
+</tr>
+<tr>
+<td>Independent result</td>
+<td style="text-align:right">Passed</td>
+<td style="text-align:right">Passed</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Setup took 2:36 less.</strong> The recording still took about four minutes. The change removed repetitive preparation while keeping the test intact. <a href="evidence.html">See the boundaries and reproduce the arithmetic</a>.</p>
+<h2 id="before-the-campaign-even-a-green-build-could-be-the-wrong-one">Before the campaign, even a green build could be the wrong one</h2>
+<p>The owner was trying preview after preview, asking where the reflash option had gone and whether the installer contained the latest work. The comparison turned up two different problems. The preview branched before the approved recovery changes. The setup flow also hid reflash until the board had been identified. Retrying the same installer could never settle which version the user was testing.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>What stopped the handoff</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early preview</td>
+<td>The evaluator could not isolate the window from the user's active desktop.</td>
+<td>Stop before launch. No UI verdict.</td>
+</tr>
+<tr>
+<td>Recovery-only build</td>
+<td><strong>9 native tests, 82 Rust tests and 35 offline checks passed.</strong> The complete feature set was missing.</td>
+<td>Hold the build. A passing subset could still ship a regression elsewhere.</td>
+</tr>
+<tr>
+<td>Combined candidate</td>
+<td>The first Windows compile failed. A narrow correction produced a build that passed 11 native tests, 113 Rust tests and 35 offline checks.</td>
+<td>Use that baseline for independent acceptance. The next round tracked seven issues from first use.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Those are two separate readiness stops and one compile failure before the campaign. The automated counts describe developer checks. None of them is a count of failed releases.</p>
+<h3 id="what-one-campaign-meant">What one campaign meant</h3>
+<p><strong>13 different synthetic desktop binaries, three guide-only revisions and 21 reviews.</strong> The same version label covered many private changes. Comparing hashes kept the tester on the right build. A guide-only correction could go back to its finder without pretending the binary had changed.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>UTC</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dec 23, 2026</td>
+<td>The owner reported the missing recovery option in an earlier preview.</td>
+</tr>
+<tr>
+<td>Dec 24–25</td>
+<td>Independent Windows testers worked through the synthetic packages and a separate native smoke.</td>
+</tr>
+<tr>
+<td>Dec 25, 04:09</td>
+<td>GitHub published <a href="https://github.com/JediRhymeTrix/PresSense/releases/tag/v0.2.0-alpha.13">alpha.13</a> with seven assets.</td>
+</tr>
+<tr>
+<td>Dec 26</td>
+<td>The owner reported five everyday workflows working and credited repeated acceptance testing.</td>
+</tr>
+</tbody>
+</table></div>
+<p>About <strong>29 hours 20 minutes</strong> separated the initial question and publication. That is elapsed calendar time across engineering, testing and release work. It cannot tell us how many hours the owner spent babysitting builds. The <a href="evidence.html#which-build-was-tested">build record</a> separates internal candidates from public releases.</p>
+<h2 id="why-the-first-fix-wasnt-the-finish-line">Why the first fix wasn’t the finish line</h2>
+<p>S.UAT gave each new tester only the package, user guides and a virtual workstation. They could move the simulated occupant, disconnect USB, change displays and observe what the virtual operating system did. The person who found each problem came back on a separate copy to check the fix.</p>
+<p>Across <strong>16 frozen packages and 21 synthetic review rounds</strong>, 14 rounds contributed at least one new finding to the ledger. Even the fifth fresh UI journey found two problems. The team recorded 41 scoped closures among 42 selected findings. One precise save-notice check remained unverified.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Where the first evidence came from</th>
+<th style="text-align:right">Rounds</th>
+<th style="text-align:right">New findings</th>
+<th>What that perspective caught</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fresh UI journeys</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">23</td>
+<td>A saved configuration that left two screens awake</td>
+</tr>
+<tr>
+<td>Original finders checking revisions</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">15</td>
+<td>A conflict warning that survived removal of both shortcuts</td>
+</tr>
+<tr>
+<td>A blocked launch and its guide-only follow-ups</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td>Instructions that mixed physical wiring with virtual setup</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="saved-left-both-screens-awake">“Saved” left both screens awake</h3>
+<p><strong>Rounds 03, 08 and 10 · Display setup</strong></p>
+<p>Choosing Office replaced Studio. The virtual group picker failed twice. Save reported success anyway. The tester stepped away and <strong>zero of two screens</strong> started the saver. Only Overview revealed that the system had fallen back to idle behavior.</p>
+<p>The returning tester opened the repaired picker, selected both displays and watched both enter the saver. Sitting down returned both to ready. Then they removed one screen. The app still said the old group was configured. Another revision made the missing screen visible on refocus. A test that stopped at the success message would have missed both failures.</p>
+<h3 id="the-warning-appeared-only-when-someone-investigated">The warning appeared only when someone investigated</h3>
+<p><strong>Rounds 02 and 04 · Signal recovery</strong></p>
+<p>On the first revision, the tester confirmed fixes for five of seven previous findings. The difference between Pause and Stop remained partly unclear. Signal loss still looked like startup.</p>
+<p>The finder cut the virtual radar feed three times after fresh reports. <strong>All three trials needed a diagnostics toggle</strong> to reveal the warning. In one, the stale message persisted through another 20.5 seconds of observation. The revised dashboard showed <strong>Signal lost</strong> without interaction in both timed checks, about 1.6 and 1.7 seconds after the scheduled interruption. Fresh reports restored the live state without restarting monitoring. These are sampled observations from different checks, not a sensor latency benchmark.</p>
+<h3 id="cancel-meant-starting-over">Cancel meant starting over</h3>
+<p><strong>Rounds 01 and 02 · Preserving accepted work</strong></p>
+<p>After a successful seated capture, the tester tried to improve it and changed their mind. Cancel discarded the accepted sample. The returning finder canceled during the countdown and again during active recording. Both times the visible count stayed at 30 and the next posture remained available.</p>
+<p><img src="retry.svg" alt="Thirty readings became zero before the fix and stayed at thirty in each retest" /></p>
+<h3 id="a-failure-worth-keeping">A failure worth keeping</h3>
+<p><strong>Rounds 13–15 · Calibration safety</strong></p>
+<p>The room was empty. Saved settings recognized Away, but a draft continued to report Present through <strong>62.7 seconds</strong> of the scored interval. PresSense refused to apply it. The tester followed the revised recovery guidance, lowered Hold sensitivity from 7 to 0 and passed all four phases with zero opposite time in that run. The default setting was never declared fixed by this result.</p>
+<p>Four scoped checks passed on that revision. The tester still spotted a warning wrapping beside the wrong controls. The next check verified the whole warning above Cancel at both 1062×791 and 569×791.</p>
+<h2 id="what-carried-over-to-a-real-desk">What carried over to a real desk</h2>
+<p>In a separately authorized native Windows smoke, the historical alpha.13 package received fresh engineering data from a real S3 radar bridge, detected both displays, paused and resumed monitoring, and retained settings across restart. All 9,825 original profile files matched their earlier hashes. The historical build refused an unrecognized input reading. The smoke left diagnostics freshness and setup wording as follow-ups.</p>
+<p>A separate engineering investigation shows why the distinction matters. The bridge still appeared ready after the radar fell back to basic reports. The last engineering frame arrived around 179.5 seconds into that run. After firmware work, a separate 380-second observation recorded 3,790 valid engineering frames and no missed heartbeats. The original failure never recurred during that observation, so it did not prove recovery. That work was independent of S.UAT.</p>
+<p>The smoke tester did not switch physical inputs, change display power, operate the camera, exercise the tray or global shortcuts, or write firmware. The owner separately reported success trying presence, tuning, camera, telemetry and switching. That was one unscored observation across five areas. Additional engineering changes landed between the native smoke and the owner’s report. We cannot assign all five outcomes to S.UAT or to the downloadable alpha.13 archive.</p>
+<h2 id="how-to-read-the-timings">How to read the timings</h2>
+<p>The timings compare individual synthetic sessions before and after specific changes. They include operator actions, automation delays and waits. The returning testers had also learned the product. We have no matched pre-adoption time study, so the comparisons cannot establish how many developer hours S.UAT saved.</p>
+<h2 id="counting-and-provenance">Counting and provenance</h2>
+<p>The evidence slice includes 18 synthetic run reports, three additional documentation dispositions in the original testers’ transcripts and one native report. The <a href="rounds.csv">round ledger</a> uses one row per finder, frozen revision and purpose. Resumptions, approval retries, screenshots and duplicate journey logs do not add rounds. Rows group by workstream and revision rather than exact wall-clock order. The historical slice contains <strong>21 synthetic rounds</strong> on 16 package snapshots. Five fresh UI journeys and twelve returning UI checks ran. Three reviews were docs-only and one launch was blocked. One additional live smoke sits outside that total.</p>
+<p>The <a href="issues.csv">finding ledger</a> codes 42 selected, independently identifiable user-facing observations from the historical reports and tester conclusions. Count one ID per distinct symptom and recovery criterion. Repeated mentions stay on that ID. A partial fix stays open until the original finder observes the scoped outcome. We separated the missing multi-select from the broken virtual picker because each has a different check. Assign a primary surface, not a speculative root cause. The ledger contains 28 app, 11 guide and 3 fixture findings. It records 41 scoped closures and leaves the exact save-notice case unverified. These are editorial groupings, not the total number of bugs in PresSense. Unresolved coverage, incidental feedback and native smoke observations are separate. Do not convert this selection into a fix rate.</p>
+<p><a href="coverage.csv">Coverage exceptions</a> record important limits separately. <a href="packages.csv">Package commitments</a> come from local comparison of every file with each historical builder manifest. The inventory digest hashes compact UTF-8 JSON of sorted relative paths with forward slashes mapped to lowercase SHA-256 values. Each synthetic package had 41 files. Native had 47. Identifiers are local to this table. Private transcripts, packages, logs, paths and screenshots are withheld. Run <code>python tools/check.py</code> to reproduce the public counts and ownership checks. Public readers cannot independently replay the private history from hashes.</p>
+<p>The <a href="https://github.com/JediRhymeTrix/PresSense/blob/main/docs/validation.md">PresSense validation guide</a> explains policy checks with virtual time. The historical results above come from the redacted records, not that guide.</p>
+<h2 id="hardware-reliability-lift-remains-unmeasured">Hardware reliability lift remains unmeasured</h2>
+<p>Predefine the same task, device state, deadline, failure criteria and success observation for each flow. Pair baseline and candidate on the same hardware, firmware, power policy, topology and conditions. Alternate order, reset between attempts and record operator learning, sensor position, lighting, connection loss, temperature and OS interference. Observe the physical outcome independently of UI status. Report attempted, eligible, blocked, skipped and missing observations separately by flow. Preserve failures and describe exclusions before comparing.</p>
+<p>Report successes / eligible attempts for each version, paired discordant outcomes and uncertainty. Percentage-point change is 100 × (candidate rate − baseline rate). Relative improvement is 100 × (candidate rate − baseline rate) / baseline rate only for a nonzero baseline. If either denominator is missing, publish neither delta. No matched baseline exists in this record.</p>
+</article></main>
+<footer><div class="wrap foot"><div><b>The Skill Gap</b><span>Agent skills · MIT license</span></div><a href="https://github.com/JediRhymeTrix/the-skill-gap">View on GitHub</a></div></footer>
+</body>
+</html>
